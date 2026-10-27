@@ -1,11 +1,13 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class PlateSensor : MonoBehaviour
 {
     [SerializeField] float massThreshold = 3f;
     [SerializeField] PlateButton button;
-    [SerializeField] DoorGroup door;
+    [SerializeField] UnityEvent onPressed;
+    [SerializeField] UnityEvent onReleased;
 
     readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
 
@@ -40,12 +42,12 @@ public class PlateSensor : MonoBehaviour
         if (isPressed)
         {
             button.Press();
-            door.Open();
+            onPressed.Invoke();
         }
         else
         {
             button.Release();
-            door.Close();
+            onReleased.Invoke();
         }
     }
 }
