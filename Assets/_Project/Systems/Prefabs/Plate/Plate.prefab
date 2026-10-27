@@ -13,8 +13,8 @@ GameObject:
   - component: {fileID: 2502016405535333563}
   - component: {fileID: 4801990204176655451}
   - component: {fileID: 7715346247643002005}
-  - component: {fileID: 4315616293530498364}
   - component: {fileID: 6279123979990277211}
+  - component: {fileID: 8275604270135747235}
   m_Layer: 0
   m_Name: PlateButton
   m_TagString: Untagged
@@ -456,8 +456,23 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1853199575142884358}
   m_Mesh: {fileID: 0}
---- !u!64 &4315616293530498364
-MeshCollider:
+--- !u!114 &6279123979990277211
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1853199575142884358}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 597dd8d401c89c807b6e87b874d01d47, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlateButton
+  isPressed: 0
+  pressedDistance: 0.08
+  speed: 0.3
+--- !u!65 &8275604270135747235
+BoxCollider:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -474,25 +489,9 @@ MeshCollider:
   m_IsTrigger: 0
   m_ProvidesContacts: 0
   m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
---- !u!114 &6279123979990277211
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1853199575142884358}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 597dd8d401c89c807b6e87b874d01d47, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PlateButton
-  isPressed: 0
-  pressedDistance: 0.08
-  speed: 0.3
+  serializedVersion: 3
+  m_Size: {x: 1.8, y: 0.1, z: 1.8}
+  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &1944312345943214544
 GameObject:
   m_ObjectHideFlags: 0
@@ -561,7 +560,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlateSensor
   massThreshold: 3
   button: {fileID: 6279123979990277211}
-  door: {fileID: 0}
+  onPressed:
+    m_PersistentCalls:
+      m_Calls: []
+  onReleased:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &3639561527671864463
 GameObject:
   m_ObjectHideFlags: 0
