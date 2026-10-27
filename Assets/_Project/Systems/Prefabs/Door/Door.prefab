@@ -1212,8 +1212,8 @@ GameObject:
   - component: {fileID: 8568508923668008841}
   - component: {fileID: 8289355176509184049}
   - component: {fileID: 369172675445998842}
-  - component: {fileID: 1922651851622650712}
   - component: {fileID: 6581347510948831669}
+  - component: {fileID: 936223596769854956}
   m_Layer: 0
   m_Name: RightDoorLeaf
   m_TagString: Untagged
@@ -1654,28 +1654,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 480773378037476664}
   m_Mesh: {fileID: 0}
---- !u!64 &1922651851622650712
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 480773378037476664}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!114 &6581347510948831669
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1693,6 +1671,27 @@ MonoBehaviour:
   openFraction: 1
   extraDistance: 0.05
   speed: 2
+--- !u!65 &936223596769854956
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 480773378037476664}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.0000002, y: 4, z: 0.4}
+  m_Center: {x: 0.00000011920929, y: 0, z: 0}
 --- !u!1 &594284038803498156
 GameObject:
   m_ObjectHideFlags: 0
@@ -1756,8 +1755,8 @@ GameObject:
   - component: {fileID: 6240182680345697209}
   - component: {fileID: 3012096697672384473}
   - component: {fileID: 5136540427348140558}
-  - component: {fileID: 1974589154775420829}
   - component: {fileID: 6463402581067269069}
+  - component: {fileID: 5814734275602038745}
   m_Layer: 0
   m_Name: LeftDoorLeaf
   m_TagString: Untagged
@@ -2198,28 +2197,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1357121259149497403}
   m_Mesh: {fileID: 0}
---- !u!64 &1974589154775420829
-MeshCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1357121259149497403}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 5
-  m_Convex: 0
-  m_CookingOptions: 30
-  m_Mesh: {fileID: 0}
 --- !u!114 &6463402581067269069
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2237,6 +2214,27 @@ MonoBehaviour:
   openFraction: 1
   extraDistance: 0.05
   speed: 2
+--- !u!65 &5814734275602038745
+BoxCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1357121259149497403}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Size: {x: 2.0000002, y: 4, z: 0.4}
+  m_Center: {x: 0.00000011920929, y: 0, z: 0}
 --- !u!1 &7100733859204051138
 GameObject:
   m_ObjectHideFlags: 0
