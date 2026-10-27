@@ -1,0 +1,53 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.Events;
+
+public class PlateSensor : MonoBehaviour
+{
+    [SerializeField] float massThreshold = 3f;
+    [SerializeField] PlateButton button;
+    [SerializeField] UnityEvent onPressed;
+    [SerializeField] UnityEvent onReleased;
+
+    readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
+
+    bool isPressed;
+
+    void OnTriggerEnter(Collider other)
+    {
+        if (other.attachedRigidbody != null)
+            bodies.Add(other.attachedRigidbody);
+    }
+
+    void OnTriggerExit(Collider other)
+    {
+        if (other.attachedRigidbody != null)
+            bodies.Remove(other.attachedRigidbody);
+    }
+
+    void Update()
+    {
+        bodies.RemoveWhere(body => body == null);
+
+        float mass = 0f;
+        foreach (Rigidbody body in bodies)
+            mass += body.mass;
+
+        bool pressed = mass >= massThreshold;
+        if (pressed == isPressed)
+            return;
+
+        isPressed = pressed;
+
+        if (isPressed)
+        {
+            button.Press();
+            onPressed.Invoke();
+        }
+        else
+        {
+            button.Release();
+            onReleased.Invoke();
+        }
+    }
+}
