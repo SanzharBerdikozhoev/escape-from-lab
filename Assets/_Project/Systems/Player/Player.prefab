@@ -11,7 +11,6 @@ GameObject:
   - component: {fileID: 5784777939687885004}
   - component: {fileID: 3870255078000594236}
   - component: {fileID: 544126468815737526}
-  - component: {fileID: -7011164938891139394}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -78,19 +77,6 @@ MonoBehaviour:
   kamera: {fileID: 7804596869819573085}
   mausEmpfindlichkeit: 0.1
   schubKraft: 10
---- !u!114 &-7011164938891139394
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 379703053290471695}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ef32efecb4b20742a9527e5bad0c9c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interaktion
-  reichweite: 2.5
 --- !u!1 &7803245111976774606
 GameObject:
   m_ObjectHideFlags: 0
@@ -104,6 +90,7 @@ GameObject:
   - component: {fileID: 7701409655052763917}
   - component: {fileID: 5569884187994156341}
   - component: {fileID: 3443617985667886553}
+  - component: {fileID: 331496140222027922}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -248,3 +235,16 @@ MonoBehaviour:
   wurfImpuls: 40
   maxWurfTempo: 15
   pauseZwischenSchritten: 0.25
+--- !u!114 &331496140222027922
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803245111976774606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ef32efecb4b20742a9527e5bad0c9c0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Interaktion
+  reichweite: 2.5
