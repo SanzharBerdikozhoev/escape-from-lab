@@ -104,7 +104,7 @@ Material:
     - _Glossiness: 0
     - _GlossyReflections: 0
     - _LineWidth: 0.02
-    - _MajorEvery: 5
+    - _MajorEvery: 6
     - _Metallic: 0
     - _OcclusionStrength: 1
     - _Parallax: 0.005
