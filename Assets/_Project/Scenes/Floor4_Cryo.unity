@@ -18260,6 +18260,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 215940374394357296, guid: f596bbc652091caefb77c378b19a444b, type: 3}
+      propertyPath: m_CollisionDetection
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2585377833598227401, guid: f596bbc652091caefb77c378b19a444b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3
