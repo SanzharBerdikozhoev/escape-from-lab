@@ -71,12 +71,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 75e332cd64bc44c38b4298793615424c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FirstPersonController
-  gehGeschwindigkeit: 4
-  sprungHoehe: 1.2
-  gravitation: -9.81
-  kamera: {fileID: 7804596869819573085}
-  mausEmpfindlichkeit: 0.1
-  schubKraft: 10
+  walkSpeed: 4
+  jumpHeight: 1.2
+  gravity: -9.81
+  cameraTransform: {fileID: 7804596869819573085}
+  mouseSensitivity: 0.1
+  pushForce: 10
 --- !u!1 &7803245111976774606
 GameObject:
   m_ObjectHideFlags: 0
@@ -90,7 +90,6 @@ GameObject:
   - component: {fileID: 7701409655052763917}
   - component: {fileID: 5569884187994156341}
   - component: {fileID: 3443617985667886553}
-  - component: {fileID: 331496140222027922}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -228,23 +227,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 20ab7ff3af1c64c9dbd09e710e804688, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::NewMonoBehaviourScript
-  reichweite: 4
-  haltAbstand: 2
-  folgeStaerke: 15
-  maxTragMasse: 10
-  wurfImpuls: 40
-  maxWurfTempo: 15
-  pauseZwischenSchritten: 0.25
---- !u!114 &331496140222027922
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7803245111976774606}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ef32efecb4b20742a9527e5bad0c9c0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Interaktion
-  reichweite: 2.5
+  range: 4
+  holdDistance: 2
+  followStrength: 15
+  maxCarryMass: 10
+  throwImpulse: 40
+  maxThrowSpeed: 15

@@ -1,130 +1,146 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Prisma: Objekte greifen, werfen & skalieren
-// Gehört auf die Main Camera 
+// Prisma: grab, throw and scale objects.
+// Belongs on the Main Camera.
 public class Prisma : MonoBehaviour
 {
-    [Header("Zielen")]
-    public float reichweite = 4f;
+    [Header("Aiming")]
+    public float range = 4f;
 
-    [Header("Greifen")]
-    public float haltAbstand = 2f; // Meter vor der Kamera
-    public float folgeStaerke = 15f; // wie stark das Objekt zum Haltepunkt gezogen wird
-    public float maxTragMasse = 10f; // schwerer -> nicht greifbar
+    [Header("Grabbing")]
+    public float holdDistance = 2f;        // metres in front of the camera
+    public float followStrength = 15f;     // how hard the object is pulled to the hold point
+    public float maxCarryMass = 10f;       // heavier -> cannot be grabbed
 
-   [Header("Werfen")]
-   public float wurfImpuls = 40f; // Stärke des Stoßes (kg*m/s)
-   public float maxWurfTempo = 15f; // Obergrenze
+    [Header("Throwing")]
+    public float throwImpulse = 40f;       // strength of the push, kg*m/s
+    public float maxThrowSpeed = 15f;      // upper limit
 
-   [Header("Skalieren")]
-   public float pauseZwischenSchritten = 0.25f;
-   float naechsteSkalierZeit;
+    [Header("Scaling")]
+    public float stepCooldown = 0.25f;
 
-    Rigidbody gehalten; // null = Hände leer
-    Collider spielerCollider;
+    float nextScaleTime;
+
+    Rigidbody held;                        // null = hands empty
+    Collider playerCollider;
 
     void Start()
     {
-        spielerCollider = GetComponentInParent<CharacterController>();
+        playerCollider = GetComponentInParent<CharacterController>();
     }
 
-    
     void Update()
     {
-        var maus = Mouse.current;
-        if (maus==null) return;
+        var mouse = Mouse.current;
+        if (mouse == null) return;
 
-        if(maus.leftButton.wasPressedThisFrame) {
-            if (gehalten == null) Greifen();
-            else LosLassen();
+        if (mouse.leftButton.wasPressedThisFrame)
+        {
+            if (held == null) Grab();
+            else Release();
         }
-        bool werfen = maus.rightButton.wasPressedThisFrame || (Keyboard.current != null && Keyboard.current.pKey.wasPressedThisFrame);
-        if (werfen && gehalten != null) Werfen();
 
-        float rad = maus.scroll.ReadValue().y;
-        var tastatur = Keyboard.current;
-        if (tastatur != null && tastatur.rKey.wasPressedThisFrame) rad = 1f;
-        if (tastatur != null && tastatur.fKey.wasPressedThisFrame) rad = -1f;
+        var keyboard = Keyboard.current;
 
-        if (!Mathf.Approximately(rad, 0f) && Time.time >= naechsteSkalierZeit) {
-            Skalieren(rad > 0f);
-            naechsteSkalierZeit = Time.time + pauseZwischenSchritten;
+        bool throwPressed = mouse.rightButton.wasPressedThisFrame
+            || (keyboard != null && keyboard.pKey.wasPressedThisFrame);
+        if (throwPressed && held != null) Throw();
+
+        float wheel = mouse.scroll.ReadValue().y;
+        if (keyboard != null && keyboard.rKey.wasPressedThisFrame) wheel = 1f;
+        if (keyboard != null && keyboard.fKey.wasPressedThisFrame) wheel = -1f;
+
+        if (!Mathf.Approximately(wheel, 0f) && Time.time >= nextScaleTime)
+        {
+            Scale(wheel > 0f);
+            nextScaleTime = Time.time + stepCooldown;
         }
     }
 
-    void FixedUpdate() {
-        if (gehalten == null) return;
+    void FixedUpdate()
+    {
+        if (held == null) return;
 
-        Vector3 haltePunkt = transform.position + transform.forward * haltAbstand;
-        Vector3 differenz = haltePunkt - gehalten.position;
+        Vector3 holdPoint = transform.position + transform.forward * holdDistance;
+        Vector3 offset = holdPoint - held.position;
 
-        gehalten.linearVelocity = differenz * folgeStaerke;
-        gehalten.angularVelocity = Vector3.zero;
+        held.linearVelocity = offset * followStrength;
+        held.angularVelocity = Vector3.zero;
     }
 
-    Rigidbody ZielObjekt() {
-        Ray strahl = new Ray(transform.position, transform.forward);
-        if (Physics.Raycast(strahl, out RaycastHit treffer, reichweite, ~0, QueryTriggerInteraction.Ignore))
-            return treffer.rigidbody;
+    Rigidbody TargetBody()
+    {
+        Ray ray = new Ray(transform.position, transform.forward);
+        if (Physics.Raycast(ray, out RaycastHit hit, range, ~0, QueryTriggerInteraction.Ignore))
+            return hit.rigidbody;
         return null;
     }
 
-    void Greifen() {
-        Rigidbody rb = ZielObjekt();
-        if (rb == null || rb.isKinematic) return;
+    void Grab()
+    {
+        Rigidbody body = TargetBody();
+        if (body == null || body.isKinematic) return;
 
-        if (rb.mass > maxTragMasse) {
-            Debug.Log($"PRISMA: {rb.name} ist zu schwer ({rb.mass:0.#} kg)");
+        if (body.mass > maxCarryMass)
+        {
+            Debug.Log($"PRISMA: {body.name} is too heavy ({body.mass:0.#} kg)");
             return;
         }
-        gehalten = rb;
-        gehalten.useGravity = false;
-        gehalten.interpolation = RigidbodyInterpolation.Interpolate;
-        Physics.IgnoreCollision(spielerCollider, gehalten.GetComponent<Collider>(), true);
+
+        held = body;
+        held.useGravity = false;
+        held.interpolation = RigidbodyInterpolation.Interpolate;
+        Physics.IgnoreCollision(playerCollider, held.GetComponent<Collider>(), true);
     }
 
-    void LosLassen() {
-        gehalten.useGravity = true;
-        Physics.IgnoreCollision(spielerCollider, gehalten.GetComponent<Collider>(), false);
-        gehalten = null;
+    void Release()
+    {
+        held.useGravity = true;
+        Physics.IgnoreCollision(playerCollider, held.GetComponent<Collider>(), false);
+        held = null;
     }
 
-    void Werfen() {
-        Rigidbody rb = gehalten; // merken, denn LosLassen() setzt gehalten auf null
-        LosLassen();
+    void Throw()
+    {
+        Rigidbody body = held;   // remember it, Release() sets held to null
+        Release();
 
-        // v = p/m, aber mit Grenze
-        float tempo = Mathf.Min(wurfImpuls / rb.mass, maxWurfTempo);
-        rb.linearVelocity = transform.forward * tempo;
+        // v = p/m, but capped
+        float speed = Mathf.Min(throwImpulse / body.mass, maxThrowSpeed);
+        body.linearVelocity = transform.forward * speed;
     }
 
-    void Skalieren(bool groesser) {
-        // Gehaltenes Objekt hat Vorrang, sonst das, worauf man schaut
-        Rigidbody rb = gehalten != null ? gehalten : ZielObjekt();
-        if (rb == null) return;
+    void Scale(bool bigger)
+    {
+        // A held object takes priority, otherwise whatever is being looked at
+        Rigidbody body = held != null ? held : TargetBody();
+        if (body == null) return;
 
-        Skalierbar objekt = rb.GetComponent<Skalierbar>();
-        if (objekt == null) return;
+        Scalable scalable = body.GetComponent<Scalable>();
+        if (scalable == null) return;
 
-        if (groesser) objekt.Groesser();
-        else objekt.Kleiner();
+        if (bigger) scalable.Grow();
+        else scalable.Shrink();
 
-        Debug.Log($"PRISMA: {objekt.name} -> {objekt.StufenName}, {rb.mass:0.##} kg");
+        Debug.Log($"PRISMA: {scalable.name} -> {scalable.StepName}, {scalable.TargetMass:0.##} kg");
 
-        // In der Hand zu schwer geworden -> fallen lassen
-        if (gehalten == rb && rb.mass > maxTragMasse) {
-            Debug.Log($"PRISMA: {rb.name} ist jetzt zu schwer, losgelassen");
-            LosLassen();
+        // Became too heavy while in hand -> drop it (can be potentially removed due to lack of necessity)
+        if (held == body && scalable.TargetMass > maxCarryMass)
+        {
+            Debug.Log($"PRISMA: {body.name} is now too heavy, released");
+            Release();
         }
     }
 
     void OnGUI()
-      {
-        const float groesse = 20f;
-        var stil = new GUIStyle(GUI.skin.label) { 
-            alignment = TextAnchor.MiddleCenter, fontSize = 20 
+    {
+        const float size = 20f;
+        var style = new GUIStyle(GUI.skin.label)
+        {
+            alignment = TextAnchor.MiddleCenter,
+            fontSize = 20
         };
-        GUI.Label(new Rect(Screen.width / 2f - groesse / 2f, Screen.height / 2f - groesse / 2f, groesse, groesse), "+", stil);
+        GUI.Label(new Rect(Screen.width / 2f - size / 2f, Screen.height / 2f - size / 2f, size, size), "+", style);
     }
 }
