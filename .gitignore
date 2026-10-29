@@ -46,7 +46,7 @@ crashlytics-build.properties
 .DS_Store
 Thumbs.db
 
-# Unity-слепки несохранённых сцен
+# Unity-drafts of unsaved scenes
 /Assets/_Recovery/
 /Assets/_Recovery.meta
 
