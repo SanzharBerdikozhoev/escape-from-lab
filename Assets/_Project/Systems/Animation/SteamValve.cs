@@ -2,7 +2,7 @@ using System.Collections;
 using UnityEngine;
 
 
-public class SteamValve : MonoBehaviour, IBenutzbar
+public class SteamValve : MonoBehaviour, IUsable
 {
     [Header("References")]
     public Transform wheel;                 // empty pivot that rotates (model is its child)
@@ -17,19 +17,19 @@ public class SteamValve : MonoBehaviour, IBenutzbar
     bool turning;
     float startRate;
 
-    // IBenutzbar: text shown as "[E] ..."
-    public string Hinweis => closed ? "Ventil ist zu" : "Ventil schließen";
+    // IUsable: text shown as "[E] ..."
+    public string Hint => closed ? "Ventil ist zu" : "Ventil schließen";
 
     void Start()
     {
         startRate = steam.emission.rateOverTimeMultiplier;
     }
 
-    // IBenutzbar: called by Interaktion when the player presses E
-    [ContextMenu("Benutzen")]
-    public void Benutzen()
+    // IUsable: called by Interaction when the player presses E
+    [ContextMenu("Use")]
+    public void Use()
     {
-        Debug.Log("SteamValve: Benutzen aufgerufen");
+        Debug.Log("SteamValve: Use called");
         if (closed || turning) return;
         StartCoroutine(Turn());
     }

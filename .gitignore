@@ -45,3 +45,8 @@ crashlytics-build.properties
 # macOS / Windows
 .DS_Store
 Thumbs.db
+
+# Unity-слепки несохранённых сцен
+/Assets/_Recovery/
+/Assets/_Recovery.meta
+

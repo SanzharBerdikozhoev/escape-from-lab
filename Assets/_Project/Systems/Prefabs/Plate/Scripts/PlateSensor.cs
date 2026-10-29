@@ -4,7 +4,8 @@ using UnityEngine.Events;
 
 public class PlateSensor : MonoBehaviour
 {
-    [SerializeField] float massThreshold = 3f;
+    [SerializeField] float minMass = 3f;
+    [SerializeField] float maxMass = Mathf.Infinity;
     [SerializeField] PlateButton button;
     [SerializeField] UnityEvent onPressed;
     [SerializeField] UnityEvent onReleased;
@@ -33,7 +34,7 @@ public class PlateSensor : MonoBehaviour
         foreach (Rigidbody body in bodies)
             mass += body.mass;
 
-        bool pressed = mass >= massThreshold;
+        bool pressed = mass >= minMass && mass <= maxMass;
         if (pressed == isPressed)
             return;
 
