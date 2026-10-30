@@ -63,7 +63,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2500925482678474634}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fd2ab5878a5b1a647ae21f9218649e81, type: 3}
+  m_Script: {fileID: 11500000, guid: d4a4b339ce058104cbe85230694d83ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorFan
   windStrength: 15

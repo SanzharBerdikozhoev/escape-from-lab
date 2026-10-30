@@ -31,6 +31,16 @@ public class MainFan : MonoBehaviour
         }
     }
 
+    public void IncreasePower()
+    {
+        power = Mathf.Clamp01(power + 0.5f);
+    }
+
+    public void DecreasePower()
+    {
+        power = Mathf.Clamp01(power - 0.5f);
+    }
+
     // Wird EINMAL aufgerufen, wenn ein Objekt die Zone betritt. Nur für Debug-Meldungen.
     void OnTriggerEnter(Collider other)
     {
