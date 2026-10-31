@@ -180,9 +180,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0c2979e87ab1f94b8127ad628a33be3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainFan
-  windStrength: 15
+  windStrength: 100
   power: 1
-  maxObjectSize: 1.2
   showDebug: 1
 --- !u!1 &2442628843789304810
 GameObject:

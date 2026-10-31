@@ -1,55 +1,58 @@
 using UnityEngine;
 
-// Hauptventilator: bläst herunterfallende kleine Würfel in Richtung Tisch.
-// Die Stärke hängt von der Leistung ab (0 - aus, 0.5 - halbe, 1 - volle Leistung).
+// Hauptventilator: bläst herunterfallende Würfel Richtung Tisch.
+// Physik: Windkraft = windStrength * Leistung * Fläche des Würfels (Seite²).
+// Unity teilt die Kraft selbst durch die Masse (a = F / m).
+// Ergebnis: M bei 100 % fliegt genauso weit wie S bei 50 %.
+// L und Objekte ohne Scalable werden ignoriert.
+// Die Leistung wird NUR vom FanPlateController über SetPower() gesetzt.
 // Das Skript wird auf das Objekt AirFlow innerhalb von MainFan gelegt.
 public class MainFan : MonoBehaviour
 {
-    // Windstärke bei voller Leistung.
-    public float windStrength = 20f;
+    [Header("Wind")]
+    public float windStrength = 100f;      // Kraft pro m² Fläche bei voller Leistung
 
-    // Aktuelle Leistung. [Range] macht im Inspector einen Schieberegler von 0 bis 1 daraus.
-    [Range(0f, 1f)]
-    public float power = 1f;
-
-    // Maximale Objektgröße, die der Ventilator wegblasen kann.
-    public float maxObjectSize = 1.2f;
-
-    // Ob Meldungen in der Console ausgegeben werden sollen.
+    [Header("Debug")]
     public bool showDebug = true;
 
+    // Aktuelle Leistung (0..1). Privat: nicht im Inspector änderbar.
+    // Startet mit 0 - Ventilator ist aus, bis der FanPlateController etwas anderes sagt.
+    float power = 0f;
+
+    // Andere Skripte können die Leistung lesen, aber nicht ändern.
+    public float Power => power;
+
     // BEFEHL FÜR DAS TEAM: "Leistung setzen".
-    // Das Platten-Skript ruft ihn so auf: mainFan.SetPower(0.5f);
+    // Wird vom FanPlateController aufgerufen: mainFan.SetPower(0.5f);
     public void SetPower(float newPower)
     {
-        // Clamp01 hält den Wert im Bereich 0..1 (z. B. falls versehentlich 5 übergeben wird).
+        // Clamp01 hält den Wert im Bereich 0..1.
         power = Mathf.Clamp01(newPower);
 
         if (showDebug)
         {
-            Debug.Log("Главный вентилятор: мощность = " + power);
+            Debug.Log("MainFan: Leistung = " + power);
         }
-    }
-
-    public void IncreasePower()
-    {
-        power = Mathf.Clamp01(power + 0.5f);
-    }
-
-    public void DecreasePower()
-    {
-        power = Mathf.Clamp01(power - 0.5f);
     }
 
     // Wird EINMAL aufgerufen, wenn ein Objekt die Zone betritt. Nur für Debug-Meldungen.
     void OnTriggerEnter(Collider other)
     {
-        if (showDebug && other.attachedRigidbody != null)
+        Rigidbody rb = other.attachedRigidbody;
+        if (!showDebug || rb == null)
         {
-            Debug.Log("Главный вентилятор: в зону вошёл " + other.attachedRigidbody.name
-                      + ", размер = " + GetObjectSize(other.attachedRigidbody)
-                      + ", мощность = " + power);
+            return;
         }
+
+        Scalable scalable = rb.GetComponent<Scalable>();
+        if (scalable == null)
+        {
+            Debug.Log("MainFan: " + rb.name + " hat kein Scalable - wird ignoriert");
+            return;
+        }
+
+        Debug.Log("MainFan: " + rb.name + " betritt die Zone, Größe = " + scalable.StepName
+                  + ", Masse = " + rb.mass + " kg, Leistung = " + power);
     }
 
     // Wird ständig aufgerufen, solange sich ein Objekt in der Zone befindet.
@@ -61,30 +64,27 @@ public class MainFan : MonoBehaviour
             return;
         }
 
-        // Rigidbody des Objekts holen (seine "Physik").
         Rigidbody rb = other.attachedRigidbody;
-
-        // Keine Physik - nichts zu schieben.
         if (rb == null)
         {
             return;
         }
 
-        // Zu groß - nicht schieben.
-        if (GetObjectSize(rb) > maxObjectSize)
+        // Nur Prisma-Würfel (mit Scalable).
+        Scalable scalable = rb.GetComponent<Scalable>();
+        if (scalable == null)
         {
             return;
         }
 
-        // Endgültige Kraft = Windstärke * Leistung.
-        rb.AddForce(transform.forward * windStrength * power, ForceMode.Acceleration);
-    }
+        // L wird ignoriert.
+        if (scalable.Step == 2)
+        {
+            return;
+        }
 
-    // Eigene Methode: gibt die Größe des Objekts zurück -
-    // die größte der drei Seiten seiner Welt-Skalierung.
-    float GetObjectSize(Rigidbody rb)
-    {
-        Vector3 scale = rb.transform.lossyScale;
-        return Mathf.Max(scale.x, scale.y, scale.z);
-    }
-}
+        // Windkraft hängt von Leistung und Fläche ab.
+        float force = windStrength * power * GetArea(rb);
+
+        // ForceMode.Force: Unity teilt durch die Masse.
+        rb.AddForce(transform.forward * force,
