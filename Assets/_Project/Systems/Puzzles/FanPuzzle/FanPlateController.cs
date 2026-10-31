@@ -8,7 +8,7 @@ public class FanPlateController : MonoBehaviour
     int pressedPlates;
     void Start()
     {
-        UpdateFan();
+        // UpdateFan();
     }
 
     public void OnPlatePressed()
