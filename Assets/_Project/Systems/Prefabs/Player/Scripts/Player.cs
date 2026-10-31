@@ -18,6 +18,8 @@ public class Player : MonoBehaviour
     [Header("Pushing")]
     public float pushForce = 10f;              // heavy objects move slower
 
+    public Ladder Ladder { get; set; }         // set by the ladder trigger, null when off it
+
     CharacterController controller;
     float verticalVelocity;                    // speed up or down
     float cameraPitch;                         // camera rotation around the X axis
@@ -59,14 +61,27 @@ public class Player : MonoBehaviour
         // Diagonals would be faster otherwise (length sqrt(2) instead of 1) -> normalise
         if (direction.sqrMagnitude > 1f) direction.Normalize();
 
-        // 3. GRAVITY AND JUMPING
-        if (controller.isGrounded && verticalVelocity < 0f)
-            verticalVelocity = -2f;    // press lightly into the ground
+        // 3. GRAVITY AND JUMPING, or climbing when on a ladder
+        if (Ladder != null)
+        {
+            verticalVelocity = z * Ladder.ClimbSpeed;   // W up, S down, no gravity
 
-        if (controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
-            verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity); // v = sqrt(2gh)
+            if (keyboard.spaceKey.wasPressedThisFrame)  // jump off the ladder
+            {
+                Ladder = null;
+                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            }
+        }
+        else
+        {
+            if (controller.isGrounded && verticalVelocity < 0f)
+                verticalVelocity = -2f;    // press lightly into the ground
 
-        verticalVelocity += gravity * Time.deltaTime;  // v = v + g*dt
+            if (controller.isGrounded && keyboard.spaceKey.wasPressedThisFrame)
+                verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity); // v = sqrt(2gh)
+
+            verticalVelocity += gravity * Time.deltaTime;  // v = v + g*dt
+        }
 
         // 4. MOVING (with collisions)
         Vector3 motion = direction * walkSpeed + Vector3.up * verticalVelocity;
