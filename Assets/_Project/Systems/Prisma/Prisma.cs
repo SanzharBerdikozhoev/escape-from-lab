@@ -19,6 +19,7 @@ public class Prisma : MonoBehaviour
 
     [Header("Scaling")]
     public float stepCooldown = 0.25f;
+    public bool canScale = true;           // off until the module is found; a room can gate it
 
     float nextScaleTime;
 
@@ -47,13 +48,16 @@ public class Prisma : MonoBehaviour
             || (keyboard != null && keyboard.pKey.wasPressedThisFrame);
         if (throwPressed && held != null) Throw();
 
+        // Size on the wheel, with R and F as a keyboard alternative. stepCooldown keeps one
+        // flick of the wheel from spending every step at once.
         float wheel = mouse.scroll.ReadValue().y;
-        if (keyboard != null && keyboard.rKey.wasPressedThisFrame) wheel = 1f;
-        if (keyboard != null && keyboard.fKey.wasPressedThisFrame) wheel = -1f;
 
-        if (!Mathf.Approximately(wheel, 0f) && Time.time >= nextScaleTime)
+        bool grow = wheel > 0f || (keyboard != null && keyboard.rKey.wasPressedThisFrame);
+        bool shrink = wheel < 0f || (keyboard != null && keyboard.fKey.wasPressedThisFrame);
+
+        if ((grow || shrink) && Time.time >= nextScaleTime)
         {
-            Scale(wheel > 0f);
+            Scale(grow);
             nextScaleTime = Time.time + stepCooldown;
         }
     }
@@ -111,8 +115,18 @@ public class Prisma : MonoBehaviour
         body.linearVelocity = transform.forward * speed;
     }
 
+    // For the cabinet's UnityEvent, once the module is picked up.
+    public void EnableScaling() => canScale = true;
+
     void Scale(bool bigger)
     {
+        // Silence here reads as a broken game, so say why nothing happened.
+        if (!canScale)
+        {
+            Debug.Log("PRISMA: scaling module missing");
+            return;
+        }
+
         // A held object takes priority, otherwise whatever is being looked at
         Rigidbody body = held != null ? held : TargetBody();
         if (body == null) return;
@@ -120,7 +134,23 @@ public class Prisma : MonoBehaviour
         Scalable scalable = body.GetComponent<Scalable>();
         if (scalable == null) return;
 
-        if (bigger) scalable.Grow();
+        if (bigger)
+        {
+            // Growing an object past what PRISMA can carry used to drop it where it stood,
+            // and in a tight spot that is where it stayed. Refuse the step while it is in
+            // hand: putting it down first is a decision the player makes knowingly.
+            if (held == body && scalable.NextMass > maxCarryMass)
+            {
+                Debug.Log($"PRISMA: {body.name} would be too heavy to hold at the next size");
+                return;
+            }
+
+            if (!scalable.Grow(out _))
+            {
+                Debug.Log($"PRISMA: {scalable.name} has no room to grow");
+                return;
+            }
+        }
         else scalable.Shrink();
 
         Debug.Log($"PRISMA: {scalable.name} -> {scalable.StepName}, {scalable.TargetMass:0.##} kg");
