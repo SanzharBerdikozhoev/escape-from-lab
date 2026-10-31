@@ -5,7 +5,7 @@ using System.Collections;
 // and the cubes drop out one after another. Happens only once.
 public class CubeDispenser : MonoBehaviour
 {
-    [SerializeField] Door hatch;
+    [SerializeField] Hatch hatch;
     [SerializeField] GameObject[] cubes;
     [SerializeField] float delayBetweenCubes = 0.4f;
 
