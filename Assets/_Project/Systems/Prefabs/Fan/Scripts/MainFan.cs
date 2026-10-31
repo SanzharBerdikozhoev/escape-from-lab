@@ -87,4 +87,14 @@ public class MainFan : MonoBehaviour
         float force = windStrength * power * GetArea(rb);
 
         // ForceMode.Force: Unity teilt durch die Masse.
-        rb.AddForce(transform.forward * force,
+        rb.AddForce(transform.forward * force, ForceMode.Force);
+    }
+
+    // Fläche, auf die der Wind drückt: Seite * Seite.
+    float GetArea(Rigidbody rb)
+    {
+        Vector3 scale = rb.transform.lossyScale;
+        float side = Mathf.Max(scale.x, scale.y, scale.z);
+        return side * side;
+    }
+}
