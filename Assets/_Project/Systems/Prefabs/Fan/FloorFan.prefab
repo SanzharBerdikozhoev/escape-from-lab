@@ -66,8 +66,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d4a4b339ce058104cbe85230694d83ca, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FloorFan
-  windStrength: 15
-  maxObjectSize: 1.5
+  windStrength: 50
+  largeWobble: 18
+  wobbleSpeed: 6
   showDebug: 1
 --- !u!1 &6455000398573844338
 GameObject:
