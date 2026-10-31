@@ -20,7 +20,7 @@ RenderSettings:
   m_FogDensity: 0.01
   m_LinearFogStart: 0
   m_LinearFogEnd: 300
-  m_AmbientSkyColor: {r: 0, g: 0, b: 0, a: 1}
+  m_AmbientSkyColor: {r: 0.5471698, g: 0.5471698, b: 0.5471698, a: 1}
   m_AmbientEquatorColor: {r: 0.114, g: 0.125, b: 0.133, a: 1}
   m_AmbientGroundColor: {r: 0.047, g: 0.043, b: 0.035, a: 1}
   m_AmbientIntensity: 0
@@ -2236,6 +2236,71 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &292887559
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 292887560}
+  - component: {fileID: 292887562}
+  - component: {fileID: 292887561}
+  m_Layer: 0
+  m_Name: Room1Logic
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &292887560
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292887559}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 814642506}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &292887561
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292887559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ba6448c484e944eb8a06d923799ccc06, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::FanPlateController
+  mainFan: {fileID: 2127902711}
+  plateCount: 2
+--- !u!114 &292887562
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 292887559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 635fac1c8d50f47e9ba8c44000a1bd18, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CubeDispenser
+  hatch: {fileID: 1053020289}
+  cubes:
+  - {fileID: 556118822}
+  - {fileID: 1282481792}
+  - {fileID: 656398963}
+  delayBetweenCubes: 0.4
 --- !u!1 &299003603
 GameObject:
   m_ObjectHideFlags: 0
@@ -9486,6 +9551,7 @@ Transform:
   - {fileID: 1153708816}
   - {fileID: 147691272}
   - {fileID: 1249403752}
+  - {fileID: 292887560}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &815762034
@@ -9502,7 +9568,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -9602,7 +9668,7 @@ PrefabInstance:
       objectReference: {fileID: 507143054}
     - target: {fileID: 3794373477043242114, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_VersionIndex
-      value: 1362
+      value: 1365
       objectReference: {fileID: 0}
     - target: {fileID: 6138602853544961942, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_Mesh
@@ -9622,7 +9688,7 @@ PrefabInstance:
       objectReference: {fileID: 792337916}
     - target: {fileID: 8652293115899657839, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_VersionIndex
-      value: 1633
+      value: 1636
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12944,7 +13010,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.size
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -12957,7 +13023,7 @@ PrefabInstance:
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1053020289}
+      objectReference: {fileID: 292887562}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
@@ -12968,7 +13034,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: Open
+      value: Dispense
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -12980,7 +13046,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: Hatch, Assembly-CSharp
+      value: CubeDispenser, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -13788,7 +13854,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1153708816}
   m_Layer: 0
-  m_Name: AuxilaryRoomRight
+  m_Name: GameObject
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -14025,18 +14091,18 @@ PrefabInstance:
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1463039697}
+      objectReference: {fileID: 292887561}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1463039697}
+      objectReference: {fileID: 292887561}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: IncreasePower
+      value: OnPlatePressed
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -14044,15 +14110,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: DecreasePower
+      value: OnPlateReleased
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MainFan, Assembly-CSharp
+      value: FanPlateController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MainFan, Assembly-CSharp
+      value: FanPlateController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -16159,11 +16225,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5643865280911914305, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 1
+      value: 0.9890159
       objectReference: {fileID: 0}
     - target: {fileID: 5643865280911914305, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0
+      value: -0.14780933
       objectReference: {fileID: 0}
     - target: {fileID: 5643865280911914305, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_LocalRotation.y
@@ -16175,7 +16241,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5643865280911914305, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
+      value: -17
       objectReference: {fileID: 0}
     - target: {fileID: 5643865280911914305, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_LocalEulerAnglesHint.y
@@ -16195,7 +16261,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6262138807318284029, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_Size.z
-      value: 9.300003
+      value: 11
       objectReference: {fileID: 0}
     - target: {fileID: 6262138807318284029, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_Center.x
@@ -16207,7 +16273,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6262138807318284029, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_Center.z
-      value: 3.1499994
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7640568641252655014, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
+      propertyPath: windStrength
+      value: 50
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -25218,18 +25288,18 @@ PrefabInstance:
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1463039697}
+      objectReference: {fileID: 292887561}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
-      objectReference: {fileID: 1463039697}
+      objectReference: {fileID: 292887561}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: IncreasePower
+      value: OnPlatePressed
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
@@ -25237,15 +25307,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: DecreasePower
+      value: OnPlateReleased
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MainFan, Assembly-CSharp
+      value: FanPlateController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onReleased.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: MainFan, Assembly-CSharp
+      value: FanPlateController, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -27344,6 +27414,17 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!114 &2127902711 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7640568641252655014, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
+  m_PrefabInstance: {fileID: 1463039695}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b0c2979e87ab1f94b8127ad628a33be3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MainFan
 --- !u!43 &2147051215
 Mesh:
   m_ObjectHideFlags: 0
