@@ -10,13 +10,15 @@ using UnityEngine;
 public class MainFan : MonoBehaviour
 {
     [Header("Wind")]
-    public float windStrength = 100f;      // Kraft pro m² Fläche bei voller Leistung
+    public float windStrength = 100f;      // Kraft pro m² Fläche bei voller Leistung, im Strahlkern
+
+    [Header("Abschwächung mit Abstand")]
+    public float coreLength = 1.5f;        // Länge des Strahlkerns in Metern (volle Kraft)
 
     [Header("Debug")]
     public bool showDebug = true;
 
     // Aktuelle Leistung (0..1). Privat: nicht im Inspector änderbar.
-    // Startet mit 0 - Ventilator ist aus, bis der FanPlateController etwas anderes sagt.
     float power = 0f;
 
     // Andere Skripte können die Leistung lesen, aber nicht ändern.
@@ -26,7 +28,6 @@ public class MainFan : MonoBehaviour
     // Wird vom FanPlateController aufgerufen: mainFan.SetPower(0.5f);
     public void SetPower(float newPower)
     {
-        // Clamp01 hält den Wert im Bereich 0..1.
         power = Mathf.Clamp01(newPower);
 
         if (showDebug)
@@ -52,13 +53,14 @@ public class MainFan : MonoBehaviour
         }
 
         Debug.Log("MainFan: " + rb.name + " betritt die Zone, Größe = " + scalable.StepName
-                  + ", Masse = " + rb.mass + " kg, Leistung = " + power);
+                  + ", Leistung = " + power
+                  + ", Abstand = " + GetDistance(rb.position).ToString("0.00") + " m"
+                  + ", Abschwächung = " + GetFalloff(rb.position).ToString("0.00"));
     }
 
     // Wird ständig aufgerufen, solange sich ein Objekt in der Zone befindet.
     void OnTriggerStay(Collider other)
     {
-        // Ventilator ist aus - nichts tun.
         if (power <= 0f)
         {
             return;
@@ -70,7 +72,6 @@ public class MainFan : MonoBehaviour
             return;
         }
 
-        // Nur Prisma-Würfel (mit Scalable).
         Scalable scalable = rb.GetComponent<Scalable>();
         if (scalable == null)
         {
@@ -83,11 +84,31 @@ public class MainFan : MonoBehaviour
             return;
         }
 
-        // Windkraft hängt von Leistung und Fläche ab.
-        float force = windStrength * power * GetArea(rb);
+        // Windkraft hängt von Leistung, Fläche und Abstand ab.
+        float force = windStrength * power * GetArea(rb) * GetFalloff(rb.position);
 
-        // ForceMode.Force: Unity teilt durch die Masse.
         rb.AddForce(transform.forward * force, ForceMode.Force);
+    }
+
+    // Abstand vom Ventilator in Windrichtung (wie ein Maßband entlang des blauen Pfeils).
+    float GetDistance(Vector3 point)
+    {
+        Vector3 fanPosition = FanOrigin().position;
+        return Vector3.Dot(point - fanPosition, transform.forward);
+    }
+
+    // Abschwächung: 1 im Strahlkern, danach (coreLength / Abstand)².
+    float GetFalloff(Vector3 point)
+    {
+        float distance = GetDistance(point);
+
+        if (distance <= coreLength)
+        {
+            return 1f;
+        }
+
+        float ratio = coreLength / distance;
+        return ratio * ratio;
     }
 
     // Fläche, auf die der Wind drückt: Seite * Seite.
@@ -96,5 +117,27 @@ public class MainFan : MonoBehaviour
         Vector3 scale = rb.transform.lossyScale;
         float side = Mathf.Max(scale.x, scale.y, scale.z);
         return side * side;
+    }
+
+    // Der Ventilator selbst = Elternobjekt MainFan. Falls keins da ist, AirFlow selbst.
+    Transform FanOrigin()
+    {
+        return transform.parent != null ? transform.parent : transform;
+    }
+
+    // Nur im Editor sichtbar, wenn AirFlow ausgewählt ist:
+    // gelb = Strahlkern (volle Kraft), orange = Bereich, in dem der Wind schwächer wird.
+    void OnDrawGizmosSelected()
+    {
+        Vector3 start = FanOrigin().position;
+        Vector3 coreEnd = start + transform.forward * coreLength;
+        Vector3 farEnd = start + transform.forward * coreLength * 4f;
+
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawLine(start, coreEnd);
+        Gizmos.DrawWireSphere(coreEnd, 0.1f);
+
+        Gizmos.color = new Color(1f, 0.5f, 0f);
+        Gizmos.DrawLine(coreEnd, farEnd);
     }
 }
