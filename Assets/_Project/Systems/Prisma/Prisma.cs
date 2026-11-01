@@ -25,6 +25,9 @@ public class Prisma : MonoBehaviour
 
     Rigidbody held;                        // null = hands empty
     Collider playerCollider;
+    public Rigidbody Held => held;
+    public event System.Action<Rigidbody, bool> Scaled;   // body, true = grew, false = shrank
+    public event System.Action<Rigidbody> Refused;        // body, or null if aiming at nothing
 
     void Start()
     {
@@ -124,15 +127,23 @@ public class Prisma : MonoBehaviour
         if (!canScale)
         {
             Debug.Log("PRISMA: scaling module missing");
+            Refused?.Invoke(null);
             return;
         }
 
         // A held object takes priority, otherwise whatever is being looked at
         Rigidbody body = held != null ? held : TargetBody();
-        if (body == null) return;
+        if (body == null)
+        {
+            Refused?.Invoke(null);
+            return;
+        } 
 
         Scalable scalable = body.GetComponent<Scalable>();
-        if (scalable == null) return;
+        if (scalable == null) {
+            Refused?.Invoke(body);
+            return;
+        }
 
         if (bigger)
         {
@@ -142,18 +153,28 @@ public class Prisma : MonoBehaviour
             if (held == body && scalable.NextMass > maxCarryMass)
             {
                 Debug.Log($"PRISMA: {body.name} would be too heavy to hold at the next size");
+                Refused?.Invoke(body);
                 return;
             }
 
             if (!scalable.Grow(out _))
             {
                 Debug.Log($"PRISMA: {scalable.name} has no room to grow");
+                Refused?.Invoke(body);
                 return;
             }
         }
-        else scalable.Shrink();
+        else {
+            if (scalable.Step == 0)
+            {
+                Refused?.Invoke(body);
+                return;
+            } 
+            scalable.Shrink();
+        }
 
         Debug.Log($"PRISMA: {scalable.name} -> {scalable.StepName}, {scalable.TargetMass:0.##} kg");
+        Scaled?.Invoke(body, bigger);
 
         // Became too heavy while in hand -> drop it (can be potentially removed due to lack of necessity)
         if (held == body && scalable.TargetMass > maxCarryMass)
