@@ -14,6 +14,12 @@ public class FanFeedback : MonoBehaviour
     [SerializeField] bool overridePower;
     [SerializeField, Range(0f, 1f)] float testPower = 1f;
 
+    [Header("Hum")]
+    [SerializeField] AudioSource hum;
+    [SerializeField] float minPitch = 0.5f;    // slow rotor = low tone
+    [SerializeField] float maxPitch = 1.1f;    // full speed = a bit higher than recorded
+    [SerializeField] float maxVolume = 0.8f;
+
     float speed01;    // current speed: 0 = stopped, 1 = full
     void Update()
     {
@@ -29,5 +35,11 @@ public class FanFeedback : MonoBehaviour
         {
             rotor.RotateAround(point, axis, angle);
         }
+
+        hum.pitch = Mathf.Lerp(minPitch, maxPitch, speed01);
+        hum.volume = maxVolume * speed01;
+
+        if (speed01 > 0.01f && !hum.isPlaying) hum.Play();
+        else if (speed01 <= 0.01f && hum.isPlaying) hum.Stop();
     }
 }
