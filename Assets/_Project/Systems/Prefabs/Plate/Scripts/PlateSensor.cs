@@ -13,6 +13,12 @@ public class PlateSensor : MonoBehaviour
     readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
 
     bool isPressed;
+    Prisma prisma;
+
+    void Start()
+    {
+        prisma = Camera.main.GetComponent<Prisma>();
+    }
 
     void OnTriggerEnter(Collider other)
     {
@@ -32,7 +38,12 @@ public class PlateSensor : MonoBehaviour
 
         float mass = 0f;
         foreach (Rigidbody body in bodies)
+        {
+            // Prisma carries the weight of what it holds, so the plate doesn't feel it.
+            if (prisma != null && body == prisma.Held)
+                continue;
             mass += body.mass;
+        }
 
         bool pressed = mass >= minMass && mass <= maxMass;
         if (pressed == isPressed)
