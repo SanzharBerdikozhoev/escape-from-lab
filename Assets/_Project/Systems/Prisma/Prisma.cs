@@ -108,6 +108,11 @@ public class Prisma : MonoBehaviour
         held = null;
     }
 
+    public void ForceRelease(Rigidbody target)
+    {
+        if (held == target) Release();
+    }
+
     void Throw()
     {
         Rigidbody body = held;   // remember it, Release() sets held to null
@@ -137,10 +142,11 @@ public class Prisma : MonoBehaviour
         {
             Refused?.Invoke(null);
             return;
-        } 
+        }
 
         Scalable scalable = body.GetComponent<Scalable>();
-        if (scalable == null) {
+        if (scalable == null)
+        {
             Refused?.Invoke(body);
             return;
         }
@@ -164,12 +170,13 @@ public class Prisma : MonoBehaviour
                 return;
             }
         }
-        else {
+        else
+        {
             if (scalable.Step == 0)
             {
                 Refused?.Invoke(body);
                 return;
-            } 
+            }
             scalable.Shrink();
         }
 
