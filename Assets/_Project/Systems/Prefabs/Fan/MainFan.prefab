@@ -124,7 +124,6 @@ GameObject:
   m_Component:
   - component: {fileID: 3606842544095069520}
   - component: {fileID: 6262138807318284029}
-  - component: {fileID: 7640568641252655014}
   m_Layer: 0
   m_Name: AirFlow
   m_TagString: Untagged
@@ -168,21 +167,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1.5, y: 3, z: 3}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &7640568641252655014
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1390378382231520966}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b0c2979e87ab1f94b8127ad628a33be3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::MainFan
-  windStrength: 100
-  power: 1
-  showDebug: 1
 --- !u!1 &2442628843789304810
 GameObject:
   m_ObjectHideFlags: 0
