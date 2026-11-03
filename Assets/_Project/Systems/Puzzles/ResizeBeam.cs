@@ -17,9 +17,13 @@ public class ResizeBeam : MonoBehaviour
     [SerializeField] Color refuseColor = new Color(1f, 0.1f, 0.1f);
 
     [Header("Look")]
-    [SerializeField] float width = 0.04f;
-    [SerializeField] float flashWidth = 0.12f;
+    [SerializeField] float width = 0.06f;
+    [SerializeField] float flashWidth = 0.16f;
     [SerializeField] float flashDuration = 0.3f;
+
+    [Header("Core (optional)")]
+    [SerializeField] Renderer core;                // the ball in the emitter; glows in the beam's colour
+    [SerializeField] float coreGlow = 2f;          // emission strength of the ball
 
     LineRenderer line;
     Prisma prisma;
@@ -27,6 +31,10 @@ public class ResizeBeam : MonoBehaviour
     float length;
     float flashTime;
     Color flashColor;
+    MaterialPropertyBlock coreBlock;
+
+    static readonly int baseColorId = Shader.PropertyToID("_BaseColor");
+    static readonly int emissionId = Shader.PropertyToID("_EmissionColor");
 
     Color BeamColor => mode == Mode.Grow ? growColor : shrinkColor;
 
@@ -35,6 +43,7 @@ public class ResizeBeam : MonoBehaviour
         line = GetComponent<LineRenderer>();
         line.positionCount = 2;
         line.useWorldSpace = true;
+        line.textureMode = LineTextureMode.Tile;   // BeamGlow reads uv.x as metres for its pulses
         length = range;
     }
 
@@ -106,5 +115,27 @@ public class ResizeBeam : MonoBehaviour
         line.startColor = color;
         line.endColor = color;
         line.widthMultiplier = Mathf.Lerp(width, flashWidth, punch);
+        PaintCore(color);
+    }
+
+    // So switching Mode in the Inspector recolours the ball without pressing Play.
+    void OnValidate() => PaintCore(BeamColor);
+
+    // Property block rather than the material: every emitter shares the ball's material.
+    void PaintCore(Color color)
+    {
+        if (core == null) return;
+
+        coreBlock ??= new MaterialPropertyBlock();
+        core.GetPropertyBlock(coreBlock);
+
+        Color tint = color;
+        Material material = core.sharedMaterial;
+        if (material != null && material.HasColor(baseColorId))
+            tint.a = material.GetColor(baseColorId).a;   // keep a glass ball see-through
+
+        coreBlock.SetColor(baseColorId, tint);
+        coreBlock.SetColor(emissionId, color * coreGlow);
+        core.SetPropertyBlock(coreBlock);
     }
 }
