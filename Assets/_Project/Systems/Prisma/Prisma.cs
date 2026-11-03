@@ -28,6 +28,10 @@ public class Prisma : MonoBehaviour
     public Rigidbody Held => held;
     public event System.Action<Rigidbody, bool> Scaled;   // body, true = grew, false = shrank
     public event System.Action<Rigidbody> Refused;        // body, or null if aiming at nothing
+    public event System.Action<Rigidbody> Released;             
+    public event System.Action<Rigidbody> Grabbed; 
+    public event System.Action<Rigidbody> Thrown;             
+
 
     void Start()
     {
@@ -92,6 +96,7 @@ public class Prisma : MonoBehaviour
         if (body.mass > maxCarryMass)
         {
             Debug.Log($"PRISMA: {body.name} is too heavy ({body.mass:0.#} kg)");
+            Refused?.Invoke(body); // too heavy: red flash
             return;
         }
 
@@ -99,13 +104,16 @@ public class Prisma : MonoBehaviour
         held.useGravity = false;
         held.interpolation = RigidbodyInterpolation.Interpolate;
         Physics.IgnoreCollision(playerCollider, held.GetComponent<Collider>(), true);
+        Grabbed?.Invoke(held);
     }
 
     void Release()
     {
+        Rigidbody body = held; // remember it, Release() sets held to null
         held.useGravity = true;
         Physics.IgnoreCollision(playerCollider, held.GetComponent<Collider>(), false);
         held = null;
+        Released?.Invoke(body);
     }
 
     public void ForceRelease(Rigidbody target)
@@ -121,6 +129,7 @@ public class Prisma : MonoBehaviour
         // v = p/m, but capped
         float speed = Mathf.Min(throwImpulse / body.mass, maxThrowSpeed);
         body.linearVelocity = transform.forward * speed;
+        Thrown?.Invoke(body);
     }
 
     // For the cabinet's UnityEvent, once the module is picked up.
@@ -132,7 +141,6 @@ public class Prisma : MonoBehaviour
         if (!canScale)
         {
             Debug.Log("PRISMA: scaling module missing");
-            Refused?.Invoke(null);
             return;
         }
 
