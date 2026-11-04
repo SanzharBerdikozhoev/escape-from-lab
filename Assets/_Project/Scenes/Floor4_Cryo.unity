@@ -2947,7 +2947,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba6448c484e944eb8a06d923799ccc06, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FanPlateController
-  mainFan: {fileID: 0}
+  mainFan: {fileID: 2127902714}
   plateCount: 2
 --- !u!114 &292887562
 MonoBehaviour:
@@ -25881,7 +25881,7 @@ MonoBehaviour:
   - {fileID: 903867746}
   pivot: {fileID: 903867746}
   maxSpeed: 900
-  mainFan: {fileID: 0}
+  mainFan: {fileID: 2127902714}
   spinUpRate: 0.8
   slowDownRate: 0.3
   overridePower: 0
