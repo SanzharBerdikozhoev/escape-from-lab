@@ -656,7 +656,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52c27e8f545013b49bf780ab69b0cce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameSceneName: Ebene1_Leitzentrale
+  gameSceneName: SampleScene
 --- !u!1 &1007251879
 GameObject:
   m_ObjectHideFlags: 0
