@@ -19,7 +19,7 @@ public class MainFan : MonoBehaviour
     public bool showDebug = true;
 
     // Aktuelle Leistung (0..1). Privat: nicht im Inspector änderbar.
-    float power = 0f;
+    [SerializeField] public float power = 0f;
 
     // Andere Skripte können die Leistung lesen, aber nicht ändern.
     public float Power => power;
