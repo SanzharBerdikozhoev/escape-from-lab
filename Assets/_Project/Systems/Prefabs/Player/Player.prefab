@@ -192,7 +192,7 @@ MonoBehaviour:
   schrittSounds:
   - {fileID: 8300000, guid: 1185ca15d17d3e343824c0b32f90a955, type: 3}
   - {fileID: 8300000, guid: 2d83eb8f354aa7d45932b40114902f36, type: 3}
-  lautstaerke: 0.6
+  lautstaerke: 0.4
   abstandZwischenSchritten: 0.5
   mindestTempo: 0.5
 --- !u!1 &967535169947948783
