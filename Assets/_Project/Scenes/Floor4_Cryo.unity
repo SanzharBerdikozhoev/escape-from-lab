@@ -1168,7 +1168,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -4741,7 +4741,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -5420,7 +5420,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8610126888666366378, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -4.5
+      value: -3.5
       objectReference: {fileID: 0}
     - target: {fileID: 8610126888666366378, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
       propertyPath: m_LocalRotation.w
@@ -5529,7 +5529,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -8553,7 +8553,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -10223,7 +10223,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -10725,7 +10725,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2516563001647619308, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 5.75
+      value: 5.7
       objectReference: {fileID: 0}
     - target: {fileID: 2516563001647619308, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_LocalRotation.w
@@ -10765,7 +10765,7 @@ PrefabInstance:
       objectReference: {fileID: 507143054}
     - target: {fileID: 3794373477043242114, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_VersionIndex
-      value: 1383
+      value: 1386
       objectReference: {fileID: 0}
     - target: {fileID: 6138602853544961942, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_Mesh
@@ -10785,7 +10785,7 @@ PrefabInstance:
       objectReference: {fileID: 792337916}
     - target: {fileID: 8652293115899657839, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: m_VersionIndex
-      value: 1654
+      value: 1657
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -12331,7 +12331,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -12933,7 +12933,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -13060,7 +13060,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -13200,7 +13200,7 @@ MonoBehaviour:
   - {fileID: 1931578036}
   travelSpeed: 15
   alignSpeed: 360
-  exitForce: 5
+  exitForce: 0
   exitDirection: {x: 0, y: 0, z: 1}
 --- !u!1 &969257716
 GameObject:
@@ -13576,7 +13576,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -15052,7 +15052,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -15272,7 +15272,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: minMass
-      value: 0
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 286362010237344656, guid: 2c208f42f176394d1ba37291c7218a93, type: 3}
       propertyPath: onPressed.m_PersistentCalls.m_Calls.Array.size
@@ -15702,7 +15702,7 @@ Transform:
   m_GameObject: {fileID: 1126364123}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.75, y: 2.5, z: 2}
+  m_LocalPosition: {x: -4.75, y: 2.5, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -17721,7 +17721,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -18987,7 +18987,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6262138807318284029, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_Size.z
-      value: 10.400004
+      value: 10.000005
       objectReference: {fileID: 0}
     - target: {fileID: 6262138807318284029, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_Enabled
@@ -19003,7 +19003,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6262138807318284029, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: m_Center.z
-      value: 3.0999978
+      value: 2.8999977
       objectReference: {fileID: 0}
     - target: {fileID: 7640568641252655014, guid: ebdece2858a388e4194c16468218fd6d, type: 3}
       propertyPath: power
@@ -19896,7 +19896,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -23511,7 +23511,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -23638,7 +23638,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -26328,7 +26328,7 @@ Transform:
   m_GameObject: {fileID: 1931578035}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -4.75, y: 0, z: 2}
+  m_LocalPosition: {x: -4.75, y: 0, z: 3}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -26655,7 +26655,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -26782,7 +26782,7 @@ Light:
   m_InnerSpotAngle: 21.80208
   m_CookieSize2D: {x: 0.5, y: 0.5}
   m_Shadows:
-    m_Type: 0
+    m_Type: 2
     m_Resolution: -1
     m_CustomResolution: -1
     m_Strength: 1
@@ -29675,8 +29675,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b0c2979e87ab1f94b8127ad628a33be3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainFan
-  windStrength: 300
-  coreLength: 5
+  windStrength: 500
+  coreLength: 4
   showDebug: 0
 --- !u!43 &2147051215
 Mesh:
@@ -41108,7 +41108,7 @@ BoxCollider:
   m_LayerOverridePriority: 0
   m_IsTrigger: 0
   m_ProvidesContacts: 0
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_Size: {x: 1, y: 5, z: 17}
   m_Center: {x: 0, y: -0.5, z: 0}
