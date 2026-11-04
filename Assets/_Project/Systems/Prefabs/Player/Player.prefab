@@ -32,6 +32,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7804596869819573085}
+  - {fileID: 1722727351314241296}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!143 &3870255078000594236
@@ -240,6 +241,55 @@ MonoBehaviour:
   flashDuration: 0.3
   baseWidth: 0.02
   flashWidth: 0.07
+--- !u!1 &4468877772327369138
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1722727351314241296}
+  - component: {fileID: 1177008647658263344}
+  m_Layer: 0
+  m_Name: PostFX
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1722727351314241296
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4468877772327369138}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 5784777939687885004}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1177008647658263344
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4468877772327369138}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 172515602e62fb746b5d573b38a5fe58, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Core.Runtime::UnityEngine.Rendering.Volume
+  m_IsGlobal: 1
+  priority: 0
+  blendDistance: 0
+  weight: 1
+  sharedProfile: {fileID: 11400000, guid: 34a2edc5e580b4bca8f4f08f452f9ab1, type: 2}
 --- !u!1 &6351551940921462467
 GameObject:
   m_ObjectHideFlags: 0
@@ -249,6 +299,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 8228521630513563667}
+  - component: {fileID: 7208282386587800963}
   m_Layer: 0
   m_Name: PrismaDevice
   m_TagString: Untagged
@@ -273,6 +324,26 @@ Transform:
   - {fileID: 2725106726016706029}
   m_Father: {fileID: 7804596869819573085}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &7208282386587800963
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6351551940921462467}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9c06c25ae3c484ec5b1d93426867932d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrismaRings
+  ring1: {fileID: 9166863234089658197}
+  ring2: {fileID: 4642592333087414350}
+  crystal: {fileID: 3366421200030349476}
+  ringTilt: 15
+  prisma: {fileID: 3443617985667886553}
+  idleSpeed: 30
+  holdSpeed: 540
+  acceleration: 900
 --- !u!1 &7803245111976774606
 GameObject:
   m_ObjectHideFlags: 0
@@ -489,8 +560,23 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 360c9ef00a4894a539c919e10360efd6, type: 3}
+--- !u!4 &3366421200030349476 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6738709146861205825, guid: 360c9ef00a4894a539c919e10360efd6, type: 3}
+  m_PrefabInstance: {fileID: 8301078021955207653}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &4642592333087414350 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3701562365101332907, guid: 360c9ef00a4894a539c919e10360efd6, type: 3}
+  m_PrefabInstance: {fileID: 8301078021955207653}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &8411003401009899022 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 360c9ef00a4894a539c919e10360efd6, type: 3}
+  m_PrefabInstance: {fileID: 8301078021955207653}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &9166863234089658197 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 865931316568385200, guid: 360c9ef00a4894a539c919e10360efd6, type: 3}
   m_PrefabInstance: {fileID: 8301078021955207653}
   m_PrefabAsset: {fileID: 0}
