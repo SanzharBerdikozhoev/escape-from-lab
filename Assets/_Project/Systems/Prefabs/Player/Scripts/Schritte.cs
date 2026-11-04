@@ -1,8 +1,8 @@
 using UnityEngine;
 
 // Spielt Schrittgeräusche, wenn der Spieler auf dem Boden läuft.
-// Gehört auf das Player-Objekt (neben CharacterController und Player).
-// Player.cs wird NICHT verändert.
+// Gehört auf das Player-Objekt
+
 [RequireComponent(typeof(AudioSource))]
 public class Schritte : MonoBehaviour
 {
@@ -11,7 +11,7 @@ public class Schritte : MonoBehaviour
     [Range(0f, 1f)] public float lautstaerke = 0.6f;
 
     [Header("Takt")]
-    public float abstandZwischenSchritten = 0.5f;     // Sekunden zwischen zwei Schritten
+    public float abstandZwischenSchritten = 0.5f;     // Pro Sek 2 Schritte
     public float mindestTempo = 0.5f;                 // m/s, langsamer = kein Schritt
 
     CharacterController controller;
@@ -31,7 +31,7 @@ public class Schritte : MonoBehaviour
     {
         if (schrittSounds == null || schrittSounds.Length == 0) return;
 
-        // Wie schnell bewegt sich der Spieler wirklich? (nur waagerecht)
+        // Wie schnell bewegt sich der Spieler wirklich? 
         Vector3 v = controller.velocity;
         float tempo = new Vector3(v.x, 0f, v.z).magnitude;
 
