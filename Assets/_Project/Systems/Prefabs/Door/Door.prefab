@@ -161,8 +161,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed68f0d2943782043a6ca3cec2061f60, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MechanismSound
-  openSound: {fileID: 8300000, guid: 0875e26d8bed4fd4ca733e956372e94e, type: 3}
-  closeSound: {fileID: 8300000, guid: 6530cdbeb4ef90d4680edf6f67391de3, type: 3}
+  openSound: {fileID: 8300000, guid: 4482c3648aa5d1d40be6ca19ec00692b, type: 3}
+  closeSound: {fileID: 8300000, guid: 77c46a5ff6dc61b4690dde76b7ce4835, type: 3}
   volume: 1
   movingPart: {fileID: 24667433522466822}
   threshold: 0.001
