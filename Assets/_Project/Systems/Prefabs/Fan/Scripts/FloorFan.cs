@@ -5,8 +5,7 @@ using UnityEngine;
 // Unity teilt die Kraft selbst durch die Masse (a = F / m).
 // Dadurch wird M langsamer geschoben als S (doppelt so groß, aber achtmal so schwer).
 // L wird nicht geschoben, sondern wackelt nur.
-// Objekte ohne Scalable (Spieler usw.) werden ignoriert.
-// Das Skript wird auf das Objekt AirFlow gelegt (Box Collider mit Is Trigger).
+
 public class FloorFan : MonoBehaviour
 {
     [Header("Wind")]
@@ -17,7 +16,7 @@ public class FloorFan : MonoBehaviour
     public float wobbleSpeed = 6f;         // Wackelgeschwindigkeit
 
     [Header("Debug")]
-    public bool showDebug = true;
+    public bool showDebug = true;  // für Console
 
     // Wird EINMAL aufgerufen, wenn ein Objekt die Zone betritt. Nur für Debug-Meldungen.
     void OnTriggerEnter(Collider other)

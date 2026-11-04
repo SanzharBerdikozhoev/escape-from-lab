@@ -4,28 +4,28 @@ using UnityEngine;
 // Physik: Windkraft = windStrength * Leistung * Fläche des Würfels (Seite²).
 // Unity teilt die Kraft selbst durch die Masse (a = F / m).
 // Ergebnis: M bei 100 % fliegt genauso weit wie S bei 50 %.
-// L und Objekte ohne Scalable werden ignoriert.
 // Die Leistung wird NUR vom FanPlateController über SetPower() gesetzt.
-// Das Skript wird auf das Objekt AirFlow innerhalb von MainFan gelegt.
+
 public class MainFan : MonoBehaviour
 {
     [Header("Wind")]
     public float windStrength = 100f;      // Kraft pro m² Fläche bei voller Leistung, im Strahlkern
 
     [Header("Abschwächung mit Abstand")]
-    public float coreLength = 1.5f;        // Länge des Strahlkerns in Metern (volle Kraft)
+    public float coreLength = 1.5f;        // Länge des Strahlkerns
 
     [Header("Debug")]
     public bool showDebug = true;
 
-    // Aktuelle Leistung (0..1). Privat: nicht im Inspector änderbar.
-    [SerializeField] public float power = 0f;
+    float power = 0f;
 
     // Andere Skripte können die Leistung lesen, aber nicht ändern.
-    public float Power => power;
+    public float Power{
+        get { return power; }
+    }
 
-    // BEFEHL FÜR DAS TEAM: "Leistung setzen".
-    // Wird vom FanPlateController aufgerufen: mainFan.SetPower(0.5f);
+    // "Leistung setzen".
+    // Wird vom FanPlateController aufgerufen
     public void SetPower(float newPower)
     {
         power = Mathf.Clamp01(newPower);
@@ -54,8 +54,8 @@ public class MainFan : MonoBehaviour
 
         Debug.Log("MainFan: " + rb.name + " betritt die Zone, Größe = " + scalable.StepName
                   + ", Leistung = " + power
-                  + ", Abstand = " + GetDistance(rb.position).ToString("0.00") + " m"
-                  + ", Abschwächung = " + GetFalloff(rb.position).ToString("0.00"));
+                  + ", Abstand = " + GetDistance(rb.position).ToString("0.00") + " m" //GetDistance - distance von Fan
+                  + ", Abschwächung = " + GetFalloff(rb.position).ToString("0.00")); //Koeffizient (затухания) Dämpfung in dieser Point
     }
 
     // Wird ständig aufgerufen, solange sich ein Objekt in der Zone befindet.
@@ -90,10 +90,11 @@ public class MainFan : MonoBehaviour
         rb.AddForce(transform.forward * force, ForceMode.Force);
     }
 
-    // Abstand vom Ventilator in Windrichtung (wie ein Maßband entlang des blauen Pfeils).
+    // Abstand vom Ventilator in Windrichtung 
+    // Vector3 point - geben rb.position, point of Cube
     float GetDistance(Vector3 point)
     {
-        Vector3 fanPosition = FanOrigin().position;
+        Vector3 fanPosition = FanOrigin().position; // Fan Positoin
         return Vector3.Dot(point - fanPosition, transform.forward);
     }
 
@@ -111,7 +112,7 @@ public class MainFan : MonoBehaviour
         return ratio * ratio;
     }
 
-    // Fläche, auf die der Wind drückt: Seite * Seite.
+    // Fläche, auf die der Wind drückt
     float GetArea(Rigidbody rb)
     {
         Vector3 scale = rb.transform.lossyScale;
@@ -125,8 +126,7 @@ public class MainFan : MonoBehaviour
         return transform.parent != null ? transform.parent : transform;
     }
 
-    // Nur im Editor sichtbar, wenn AirFlow ausgewählt ist:
-    // gelb = Strahlkern (volle Kraft), orange = Bereich, in dem der Wind schwächer wird.
+    // Nur im Editor sichtbar, wenn AirFlow ausgewählt ist
     void OnDrawGizmosSelected()
     {
         Vector3 start = FanOrigin().position;
