@@ -192,7 +192,7 @@ MonoBehaviour:
   schrittSounds:
   - {fileID: 8300000, guid: 1185ca15d17d3e343824c0b32f90a955, type: 3}
   - {fileID: 8300000, guid: 2d83eb8f354aa7d45932b40114902f36, type: 3}
-  lautstaerke: 0.6
+  lautstaerke: 0.4
   abstandZwischenSchritten: 0.5
   mindestTempo: 0.5
 --- !u!1 &967535169947948783
@@ -254,7 +254,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e255e8dfbeb404912bc1193c13b0e0ec, type: 2}
+  - {fileID: 2100000, guid: 5ec20e36a9529d635ab17bca135c6c02, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -331,7 +331,7 @@ LineRenderer:
     numCornerVertices: 0
     numCapVertices: 0
     alignment: 0
-    textureMode: 0
+    textureMode: 1
     textureScale: {x: 1, y: 1}
     shadowBias: 0.5
     generateLightingData: 0
@@ -709,6 +709,7 @@ GameObject:
   - component: {fileID: 7701409655052763917}
   - component: {fileID: 5569884187994156341}
   - component: {fileID: 3443617985667886553}
+  - component: {fileID: 6324302341231962220}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -855,6 +856,18 @@ MonoBehaviour:
   maxThrowSpeed: 15
   stepCooldown: 0.25
   canScale: 1
+--- !u!114 &6324302341231962220
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7803245111976774606}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1fb629d2452839ea891fefbf1742f8b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PrismaPrompt
 --- !u!1001 &8301078021955207653
 PrefabInstance:
   m_ObjectHideFlags: 0
