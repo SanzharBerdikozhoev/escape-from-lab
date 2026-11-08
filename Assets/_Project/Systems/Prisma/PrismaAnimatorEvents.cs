@@ -10,6 +10,7 @@ public class PrismaAnimatorEvents : MonoBehaviour
         prisma.Thrown += OnThrown;
         prisma.Grabbed += OnGrabbed;
         prisma.Refused += OnRefused;
+        prisma.Scaled += OnScaled;
     }
 
     void OnDisable()
@@ -17,6 +18,7 @@ public class PrismaAnimatorEvents : MonoBehaviour
         prisma.Thrown -= OnThrown;
         prisma.Grabbed -= OnGrabbed;
         prisma.Refused -= OnRefused;
+        prisma.Scaled -= OnScaled;
     }
 
     void OnThrown(Rigidbody body)
@@ -32,5 +34,10 @@ public class PrismaAnimatorEvents : MonoBehaviour
     void OnRefused(Rigidbody body)
     {
         animator.SetTrigger("Refuse");
+    }
+
+    void OnScaled(Rigidbody body, bool grew)
+    {
+        animator.SetTrigger(grew ? "Grow" : "Shrink");
     }
 }
