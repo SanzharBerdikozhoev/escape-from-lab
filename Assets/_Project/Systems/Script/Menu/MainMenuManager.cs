@@ -5,15 +5,34 @@ public class MainMenu : MonoBehaviour
 {
     public string gameSceneName = "Ebene1_Leitzentrale";
 
-    public void NewGame() 
+    public GameObject settingsPanel;
+
+    void Start()
+    {
+        settingsPanel.SetActive(false);
+    }
+
+    public void NewGame()
     {
         SceneManager.LoadScene(gameSceneName);
+    }
 
+    public void OpenSettings()
+    {
+        settingsPanel.SetActive(true);
+    }
+
+    public void CloseSettings()
+    {
+        settingsPanel.SetActive(false);
     }
 
     public void QuitGame()
     {
-    UnityEditor.EditorApplication.isPlaying = false;  
-    Application.Quit();                                
+#if UNITY_EDITOR
+        UnityEditor.EditorApplication.isPlaying = false;
+#else
+        Application.Quit();
+#endif
     }
 }
