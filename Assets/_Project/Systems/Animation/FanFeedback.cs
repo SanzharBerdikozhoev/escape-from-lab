@@ -20,6 +20,11 @@ public class FanFeedback : MonoBehaviour
     [SerializeField] float maxPitch = 1.1f;    // full speed = a bit higher than recorded
     [SerializeField] float maxVolume = 0.8f;
 
+    [Header("Air particles")]
+    [SerializeField] ParticleSystem airParticles;
+    [SerializeField] float maxPatricleRate = 80f;
+    [SerializeField] float maxPatricleSpeed = 8f;
+
     float speed01;    // current speed: 0 = stopped, 1 = full
 
      void Start()
@@ -34,6 +39,17 @@ public class FanFeedback : MonoBehaviour
         float target = overridePower ? testPower : (mainFan != null ? mainFan.Power : 0f);
         float rate = target > speed01 ? spinUpRate : slowDownRate;
         speed01 = Mathf.MoveTowards(speed01, target, rate * Time.deltaTime);
+
+        if (airParticles != null)
+        {
+            var emission = airParticles.emission;
+            emission.rateOverTime = maxPatricleRate * speed01; // more power = more particles
+
+            var main = airParticles.main;
+            float v = maxPatricleSpeed * speed01;
+            main.startSpeed = new ParticleSystem.MinMaxCurve(0.6f * v, v); //  each particle gets a random speed between 60 - 100 %
+        }
+
         float angle = speed01 * maxSpeed * Time.deltaTime;
 
         Vector3 point = pivot.GetComponent<Renderer>().bounds.center;
