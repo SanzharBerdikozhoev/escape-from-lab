@@ -5,7 +5,7 @@ public class FanFeedback : MonoBehaviour
     [Header("Rotor")]
     [SerializeField] Transform[] rotorParts;
     [SerializeField] Transform pivot;
-    [SerializeField] float maxSpeed = 900f; 
+    [SerializeField] float maxSpeed = 900f; // full speed in degrees per second
     [SerializeField] MainFan mainFan;
     [SerializeField]  float spinUpRate = 0.8f; // how quickly the fan reaches its target speed (speed gained per second)
     [SerializeField] float slowDownRate = 0.3f; // speed lost per second 
@@ -21,9 +21,17 @@ public class FanFeedback : MonoBehaviour
     [SerializeField] float maxVolume = 0.8f;
 
     float speed01;    // current speed: 0 = stopped, 1 = full
+
+     void Start()
+    {
+        if (mainFan == null)
+            Debug.LogWarning($"{name}: FanFeedback has no Main Fan assigned", this);
+    }
+
     void Update()
     {
-        float target = overridePower ? testPower : mainFan.Power;
+        if (pivot == null || hum == null) return;
+        float target = overridePower ? testPower : (mainFan != null ? mainFan.Power : 0f);
         float rate = target > speed01 ? spinUpRate : slowDownRate;
         speed01 = Mathf.MoveTowards(speed01, target, rate * Time.deltaTime);
         float angle = speed01 * maxSpeed * Time.deltaTime;
