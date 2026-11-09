@@ -1,4 +1,5 @@
 using UnityEngine;
+using TMPro;
 
 // Mouse prompts for PRISMA, under the [E] prompt of Interaction.
 // Not an IUsable: that one is always "[E] ...", while PRISMA runs on the mouse and what it can do
@@ -13,6 +14,8 @@ public class PrismaPrompt : MonoBehaviour
 
     Prisma prisma;
     string text;
+
+    public TMP_Text promptText; // HUD text for PRISMA prompts (assigned in the Inspector)
 
     void Awake()
     {
@@ -45,17 +48,10 @@ public class PrismaPrompt : MonoBehaviour
         return null;
     }
 
-    void OnGUI()
+    void LateUpdate()
     {
-        if (text == null) return;
+        if (promptText == null) return;
 
-        var style = new GUIStyle(GUI.skin.label)
-        {
-            alignment = TextAnchor.MiddleCenter,
-            fontSize = 22
-        };
-
-        Rect area = new Rect(0f, Screen.height / 2f + 80f, Screen.width, 40f);
-        GUI.Label(area, text, style);
+        promptText.text = text ?? "";
     }
 }
