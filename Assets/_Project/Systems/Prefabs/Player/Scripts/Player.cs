@@ -27,6 +27,8 @@ public class Player : MonoBehaviour
     void Start()
     {
         controller = GetComponent<CharacterController>();
+        // Apply the sensitivity multiplier from the settings menu (1 = default)
+        mouseSensitivity *= PlayerPrefs.GetFloat("MouseSensitivity", 1f);
         Cursor.lockState = CursorLockMode.Locked;  // keep the mouse in the centre
         Cursor.visible = false;
     }

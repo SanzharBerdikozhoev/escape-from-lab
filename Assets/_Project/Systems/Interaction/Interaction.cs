@@ -1,10 +1,12 @@
 using UnityEngine; // Unity types. Without it the script knows nothing about the camera, the ray or the object.
 using UnityEngine.InputSystem; // the new Input System. The keyboard for "E" comes from here.
+using TMPro;
 
 public class Interaction : MonoBehaviour // a MonoBehaviour, so it can sit on a GameObject such as the camera
 {
     [Header("Aiming")] // attribute, a hint for Unity
     public float range = 2.5f; // metres
+    public TMP_Text promptText; // HUD text for "[E] ..." (assigned in the Inspector)
     IUsable target;   // what the player is looking at right now (null = nothing usable)
 
     void Update()
@@ -28,44 +30,11 @@ public class Interaction : MonoBehaviour // a MonoBehaviour, so it can sit on a 
         }
     }
 
-    // PROMPT: text a little below the centre of the screen
-    void OnGUI()
+    // PROMPT: written into the HUD text every frame
+    void LateUpdate()
     {
-        if (target == null) return;   // nothing usable in view -> draw nothing
+        if (promptText == null) return;   // no HUD text assigned -> do nothing
 
-        var style = new GUIStyle(GUI.skin.label)
-        {
-            alignment = TextAnchor.MiddleCenter,
-            fontSize = 22
-        };
-
-        Rect area = new Rect(0f, Screen.height / 2f + 40f, Screen.width, 40f);
-        GUI.Label(area, "[E] " + target.Hint, style);
+        promptText.text = target != null ? "[E] " + target.Hint : "";
     }
 }
-
-// =====================================================================
-// INTERACTION SYSTEM
-//
-// What it does:
-//   The player looks at an object. If it is usable, "[E] <Hint>" appears
-//   near the bottom of the screen. Pressing E calls Use() on the object.
-//   The ray and the prompt are handled by Interaction.cs, which sits on
-//   the Main Camera inside the Player prefab. Nobody needs to touch it.
-//
-// Making your own object usable:
-//   1. Write your own script with ": MonoBehaviour, IUsable"
-//   2. Hint = the text for the prompt, e.g. "Oeffnen", "Lesen"
-//   3. Use() = what should happen on E
-//   4. Drop the script on the object. It needs a normal
-//      collider (NOT a trigger), range is 2.5 m.
-//
-// Example:
-//   public class MyDoor : MonoBehaviour, IUsable
-//   {
-//       public string Hint => "Oeffnen";
-//       public void Use() {
-//            gameObject.SetActive(false);
-//       }
-//   }
-// =====================================================================
