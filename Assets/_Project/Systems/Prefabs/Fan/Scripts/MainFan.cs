@@ -15,7 +15,7 @@ public class MainFan : MonoBehaviour
     public float coreLength = 1.5f;  
     
     [Header("Leistung")]                                         
-    public bool alwaysFullPower = true;       // Länge des Strahlkerns
+    public bool alwaysFullPower = false;
 
     [Header("Debug")]
     public bool showDebug = true;
@@ -25,6 +25,12 @@ public class MainFan : MonoBehaviour
     // Andere Skripte können die Leistung lesen, aber nicht ändern.
     public float Power{
         get { return power; }
+    }
+
+    void Awake()
+    {
+        if (alwaysFullPower)
+            power = 1f;
     }
 
     // "Leistung setzen".
