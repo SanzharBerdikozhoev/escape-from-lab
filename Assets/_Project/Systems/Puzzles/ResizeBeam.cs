@@ -25,6 +25,8 @@ public class ResizeBeam : MonoBehaviour
     [SerializeField] Renderer core;                // the ball in the emitter; glows in the beam's colour
     [SerializeField] float coreGlow = 2f;          // emission strength of the ball
 
+    [SerializeField] bool isActive = true;
+
     LineRenderer line;
     Prisma prisma;
     Scalable current;          // what the beam already acted on; untouched again until it leaves
@@ -45,6 +47,9 @@ public class ResizeBeam : MonoBehaviour
         line.useWorldSpace = true;
         line.textureMode = LineTextureMode.Tile;   // BeamGlow reads uv.x as metres for its pulses
         length = range;
+
+        if (isActive) Activate();
+        else Deactivate();
     }
 
     void Start()
@@ -54,6 +59,9 @@ public class ResizeBeam : MonoBehaviour
 
     void FixedUpdate()
     {
+        if (!isActive)
+            return;
+
         Scalable hit = null;
         length = range;
 
@@ -72,9 +80,26 @@ public class ResizeBeam : MonoBehaviour
             Apply(hit);
     }
 
+    public void Activate()
+    {
+        isActive = true;
+        line.enabled = true;
+    }
+
+    public void Deactivate()
+    {
+        isActive = false;
+        current = null;
+        line.enabled = false;
+        PaintCore(Color.black);
+    }
+
     // Also called by a VentPoint: inside a vent the object's collider is off, so the ray can't see it.
     public bool Apply(Scalable target)
     {
+        if (!isActive)
+            return false;
+
         // Comparing steps rather than trusting a return value: Shrink() reports nothing.
         // A frozen object is not touched at all and gets the refuse flash.
         int before = target.Step;
@@ -103,6 +128,9 @@ public class ResizeBeam : MonoBehaviour
 
     void LateUpdate()
     {
+        if (!isActive)
+            return;
+
         flashTime = Mathf.Max(flashTime - Time.deltaTime, 0f);
         float k = flashTime / flashDuration;
         float punch = k * k;
@@ -118,8 +146,14 @@ public class ResizeBeam : MonoBehaviour
         PaintCore(color);
     }
 
-    // So switching Mode in the Inspector recolours the ball without pressing Play.
-    void OnValidate() => PaintCore(BeamColor);
+    // So switching Mode or isActive in the Inspector updates the emitter without pressing Play.
+    void OnValidate()
+    {
+        if (TryGetComponent(out LineRenderer lineRenderer))
+            lineRenderer.enabled = isActive;
+
+        PaintCore(isActive ? BeamColor : Color.black);
+    }
 
     // Property block rather than the material: every emitter shares the ball's material.
     void PaintCore(Color color)
