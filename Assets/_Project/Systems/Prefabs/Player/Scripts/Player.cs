@@ -97,6 +97,18 @@ public class Player : MonoBehaviour
         }
     }
 
+    public void Teleport(Vector3 position, Quaternion rotation)
+    {
+        controller.enabled = false;
+        transform.SetPositionAndRotation(position, rotation);
+        controller.enabled = true;
+
+        verticalVelocity = 0f;
+        cameraPitch = 0f;
+        cameraTransform.localRotation = Quaternion.identity;
+        Ladder = null;
+    }
+
     // 5. PUSHING OBJECTS
     // The CharacterController does not push rigidbodies by itself, so it happens here.
     void OnControllerColliderHit(ControllerColliderHit hit)
