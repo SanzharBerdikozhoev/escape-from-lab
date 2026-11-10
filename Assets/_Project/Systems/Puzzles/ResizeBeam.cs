@@ -26,6 +26,7 @@ public class ResizeBeam : MonoBehaviour
     [SerializeField] float coreGlow = 2f;          // emission strength of the ball
 
     [SerializeField] bool isActive = true;
+    [SerializeField] bool killsPlayer = true;
 
     LineRenderer line;
     Prisma prisma;
@@ -68,6 +69,11 @@ public class ResizeBeam : MonoBehaviour
         if (Physics.Raycast(transform.position, transform.forward, out RaycastHit info, range, mask, QueryTriggerInteraction.Ignore))
         {
             length = info.distance;
+
+            PlayerRespawn respawn = info.collider.GetComponentInParent<PlayerRespawn>();
+            if (killsPlayer && respawn != null)
+                respawn.Die();
+
             if (info.rigidbody != null)
                 hit = info.rigidbody.GetComponent<Scalable>();
         }

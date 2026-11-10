@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 
 public class OpenCapsuleDoor : MonoBehaviour, IUsable
@@ -13,6 +14,8 @@ public class OpenCapsuleDoor : MonoBehaviour, IUsable
 
     Quaternion closedRotation;
     Quaternion openedRotation;
+
+    [SerializeField] UnityEvent opened;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -36,6 +39,8 @@ public class OpenCapsuleDoor : MonoBehaviour, IUsable
 
     void IUsable.Use()
     {
+        if (isOpen) return;
         isOpen = true;
+        opened.Invoke();
     }
 }
