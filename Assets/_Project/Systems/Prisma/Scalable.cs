@@ -80,6 +80,12 @@ public class Scalable : MonoBehaviour
 
     public void Shrink() { Step = Mathf.Max(Step - 1, 0); }
 
+    public void SetStepInstantly(int step)
+    {
+        Step = Mathf.Clamp(step, 0, MaxStep);
+        Apply(TargetFactor);
+    }
+
     // Growing into a wall leaves the object overlapping it, and the solver then either
     // flings it away or wedges it where PRISMA can no longer reach it, which is a dead end
     // for the player. So the box the object is about to occupy is tested first.

@@ -171,7 +171,7 @@ LineRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: e255e8dfbeb404912bc1193c13b0e0ec, type: 2}
+  - {fileID: 2100000, guid: 5ec20e36a9529d635ab17bca135c6c02, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -275,11 +275,13 @@ MonoBehaviour:
   growColor: {r: 0.7, g: 1, b: 1, a: 1}
   shrinkColor: {r: 1, g: 0.55, b: 0.1, a: 1}
   refuseColor: {r: 1, g: 0.1, b: 0.1, a: 1}
-  width: 0.04
-  flashWidth: 0.12
+  width: 0.1
+  flashWidth: 0.24
   flashDuration: 0.3
   core: {fileID: 9087994184112039160}
   coreGlow: 2
+  isActive: 1
+  killsPlayer: 1
 --- !u!1 &6324828376324745235
 GameObject:
   m_ObjectHideFlags: 0
