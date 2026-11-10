@@ -2,9 +2,9 @@ using UnityEngine;
 
 public class BeamLight : MonoBehaviour
 {
-    [SerializeField] float hitIntensity = 0.02f;     // light where the beam hits a wall or object
+    [SerializeField] float hitIntensity = 0.02f;
     [SerializeField] float hitRange = 1.5f;
-    [SerializeField] bool lightAlongBeam = true;  // weak glow on the walls along the beam
+    [SerializeField] bool lightAlongBeam = true;  
     [SerializeField] float alongIntensity = 0.6f;
 
     LineRenderer line;
@@ -25,7 +25,7 @@ public class BeamLight : MonoBehaviour
         go.transform.SetParent(transform, false);
         var light = go.AddComponent<Light>();
         light.type = LightType.Point;
-        light.shadows = LightShadows.None;   // cheap: no shadows
+        light.shadows = LightShadows.None;
         return light;
     }
 
@@ -37,7 +37,6 @@ public class BeamLight : MonoBehaviour
         float length = Vector3.Distance(start, end);
         Color color = line.startColor;
 
-        // Just in front of the hit point, so the light isn't inside the wall.
         hitLight.transform.position = end - dir * 0.1f;
         hitLight.color = color;
         hitLight.intensity = hitIntensity;

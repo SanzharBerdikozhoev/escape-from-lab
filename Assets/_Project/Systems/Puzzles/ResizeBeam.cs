@@ -17,8 +17,8 @@ public class ResizeBeam : MonoBehaviour
     [SerializeField] Color refuseColor = new Color(1f, 0.1f, 0.1f);
 
     [Header("Look")]
-    [SerializeField] float width = 0.06f;
-    [SerializeField] float flashWidth = 0.16f;
+    [SerializeField] float width = 0.15f;
+    [SerializeField] float flashWidth = 0.35f;
     [SerializeField] float flashDuration = 0.3f;
 
     [Header("Core (optional)")]
