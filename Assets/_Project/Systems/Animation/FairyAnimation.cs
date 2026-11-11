@@ -3,18 +3,18 @@ using UnityEngine;
 public class FairyAnimation : MonoBehaviour
 {
     [SerializeField] Animator animator;
-    CharacterController controller;
+    Vector3 lastPosition;
 
     void Start()
     {
-        controller = GetComponent<CharacterController>();
+        lastPosition = transform.position;
     }
 
-    void Update()
+    void LateUpdate()
     {
-        Vector3 velocity = controller.velocity;
+        Vector3 velocity = transform.position - lastPosition;
         velocity.y = 0; // ignore vertical movement
-        animator.SetFloat("Speed", velocity.magnitude); // set the speed parameter based on horizontal movement
-        
+        animator.SetFloat("Speed", velocity.magnitude / Time.deltaTime, 0.1f, Time.deltaTime); 
+        lastPosition = transform.position;
     }
 }
