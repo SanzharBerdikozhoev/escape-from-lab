@@ -3,6 +3,7 @@ using UnityEngine;
 public class DoorGroup : MonoBehaviour
 {
     [SerializeField] bool isOpen = false;
+    [SerializeField] DoorLamp lamp;   // лампа над дверью (можно оставить пустым)
 
     bool wasOpen;
 
@@ -24,6 +25,15 @@ public class DoorGroup : MonoBehaviour
                 leaf.Open();
             else
                 leaf.Close();
+        }
+
+        // Лампа: зелёная, когда открыто, красная, когда закрыто.
+        if (lamp != null)
+        {
+            if (isOpen)
+                lamp.SetOpen();
+            else
+                lamp.SetClosed();
         }
     }
 

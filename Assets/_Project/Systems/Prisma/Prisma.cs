@@ -13,6 +13,11 @@ public class Prisma : MonoBehaviour
     public float followStrength = 15f;     // how hard the object is pulled to the hold point
     public float maxCarryMass = 10f;       // heavier -> cannot be grabbed
 
+    [Header("Rotating (held object)")]
+    public Key rotateLeftKey = Key.Z;
+    public Key rotateRightKey = Key.X;
+    public float rotateSpeed = 120f;       // degrees per second around the vertical axis
+
     [Header("Throwing")]
     public float throwImpulse = 40f;       // strength of the push, kg*m/s
     public float maxThrowSpeed = 15f;      // upper limit
@@ -22,6 +27,7 @@ public class Prisma : MonoBehaviour
     public bool canScale = true;           // off until the module is found; a room can gate it
 
     float nextScaleTime;
+    float rotateInput;                     // -1 left, 0 none, 1 right
 
     Rigidbody held;                        // null = hands empty
     Collider playerCollider;
@@ -55,6 +61,13 @@ public class Prisma : MonoBehaviour
             || (keyboard != null && keyboard.pKey.wasPressedThisFrame);
         if (throwPressed && held != null) Throw();
 
+        rotateInput = 0f;
+        if (keyboard != null && held != null)
+        {
+            if (keyboard[rotateLeftKey].isPressed) rotateInput -= 1f;
+            if (keyboard[rotateRightKey].isPressed) rotateInput += 1f;
+        }
+
         // Size on the wheel, with R and F as a keyboard alternative. stepCooldown keeps one
         // flick of the wheel from spending every step at once.
         float wheel = mouse.scroll.ReadValue().y;
@@ -77,7 +90,8 @@ public class Prisma : MonoBehaviour
         Vector3 offset = holdPoint - held.position;
 
         held.linearVelocity = offset * followStrength;
-        held.angularVelocity = Vector3.zero;
+        // Positive input turns clockwise seen from above, i.e. to the right.
+        held.angularVelocity = Vector3.up * (rotateInput * rotateSpeed * Mathf.Deg2Rad);
     }
 
     Rigidbody TargetBody()

@@ -12,7 +12,10 @@ public class MainFan : MonoBehaviour
     public float windStrength = 100f;      // Kraft pro m² Fläche bei voller Leistung, im Strahlkern
 
     [Header("Abschwächung mit Abstand")]
-    public float coreLength = 1.5f;        // Länge des Strahlkerns
+    public float coreLength = 1.5f;  
+    
+    [Header("Leistung")]                                         
+    public bool alwaysFullPower = false;
 
     [Header("Debug")]
     public bool showDebug = true;
@@ -22,6 +25,12 @@ public class MainFan : MonoBehaviour
     // Andere Skripte können die Leistung lesen, aber nicht ändern.
     public float Power{
         get { return power; }
+    }
+
+    void Awake()
+    {
+        if (alwaysFullPower)
+            power = 1f;
     }
 
     // "Leistung setzen".
@@ -87,7 +96,7 @@ public class MainFan : MonoBehaviour
         // Windkraft hängt von Leistung, Fläche und Abstand ab.
         float force = windStrength * power * GetArea(rb) * GetFalloff(rb.position);
 
-        rb.AddForce(transform.forward * force, ForceMode.Force);
+        rb.AddForce(-transform.forward * force, ForceMode.Force);
     }
 
     // Abstand vom Ventilator in Windrichtung 
@@ -95,7 +104,7 @@ public class MainFan : MonoBehaviour
     float GetDistance(Vector3 point)
     {
         Vector3 fanPosition = FanOrigin().position; // Fan Positoin
-        return Vector3.Dot(point - fanPosition, transform.forward);
+        return Vector3.Dot(point - fanPosition, -transform.forward);
     }
 
     // Abschwächung: 1 im Strahlkern, danach (coreLength / Abstand)².
@@ -130,8 +139,8 @@ public class MainFan : MonoBehaviour
     void OnDrawGizmosSelected()
     {
         Vector3 start = FanOrigin().position;
-        Vector3 coreEnd = start + transform.forward * coreLength;
-        Vector3 farEnd = start + transform.forward * coreLength * 4f;
+        Vector3 coreEnd = start + (-transform.forward * coreLength);
+        Vector3 farEnd = start + (-transform.forward * coreLength * 4f);
 
         Gizmos.color = Color.yellow;
         Gizmos.DrawLine(start, coreEnd);
