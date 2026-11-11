@@ -22,7 +22,9 @@ public class SimpleMirror : MonoBehaviour
 
         mirrorCamera = new GameObject("MirrorCamera").AddComponent<Camera>();
         mirrorCamera.CopyFrom(mainCamera);
-        mirrorCamera.cullingMask = mainCamera.cullingMask | (1 << LayerMask.NameToLayer("PlayerBody"));
+        // the mirror shows the fairy (PlayerBody) but not the first-person PRISMA on the camera (FirstPerson):
+        // in the mirror the fairy holds her own copy of the PRISMA in her hand
+        mirrorCamera.cullingMask = (mainCamera.cullingMask | LayerMask.GetMask("PlayerBody")) & ~LayerMask.GetMask("FirstPerson");
         mirrorCamera.targetTexture = texture;
         mirrorCamera.depth = mainCamera.depth - 1;
 
