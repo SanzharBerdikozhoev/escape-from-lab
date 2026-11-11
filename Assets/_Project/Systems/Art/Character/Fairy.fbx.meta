@@ -514,7 +514,7 @@ ModelImporter:
     - name: Armature
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: root
       parentName: Armature
@@ -844,57 +844,57 @@ ModelImporter:
     - name: Eyebrows
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Eyes
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Arms
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Arms_Bracer
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Body
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Body_Belt_1
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Body_Belt_2
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Feet
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Female_Ranger_Legs
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Hair_Long
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     - name: Superhero_Female
       parentName: Fairy(Clone)
       position: {x: -0, y: 0, z: 0}
-      rotation: {x: 0, y: 0, z: 1, w: 0.0000000754979}
+      rotation: {x: 0, y: -0.70710677, z: -0.70710677, w: 0}
       scale: {x: 1, y: 1, z: 1}
     armTwist: 0.5
     foreArmTwist: 0.5
