@@ -29,6 +29,19 @@ public class LiftMove : MonoBehaviour
         top = bottom + Vector3.up * height;
         goUp = startOnPlay;
 
+        // The player can spawn already inside the cab (after a scene change).
+        // Then the doors must start closed instead of visibly closing on the first frames.
+        rider = FindRiderInside();
+        if (rider != null)
+            goUp = true;
+
+        if (goUp)
+        {
+            leftClosed = doorLeft != null ? doorLeft.localPosition : Vector3.zero;
+            rightClosed = doorRight != null ? doorRight.localPosition : Vector3.zero;
+            return;
+        }
+
         Vector3 offset = slideDirection.normalized * openDistance;
         if (doorLeft != null)
         {
@@ -67,6 +80,25 @@ public class LiftMove : MonoBehaviour
 
         if (Vector3.Distance(next, top) < 0.01f)
             arrived = true;
+    }
+
+    CharacterController FindRiderInside()
+    {
+        foreach (BoxCollider box in GetComponents<BoxCollider>())
+        {
+            if (!box.isTrigger)
+                continue;
+
+            Vector3 center = box.transform.TransformPoint(box.center);
+            Vector3 halfSize = Vector3.Scale(box.size, box.transform.lossyScale) * 0.5f;
+            Collider[] hits = Physics.OverlapBox(center, halfSize, box.transform.rotation, ~0, QueryTriggerInteraction.Ignore);
+
+            foreach (Collider hit in hits)
+                if (hit.TryGetComponent(out CharacterController cc))
+                    return cc;
+        }
+
+        return null;
     }
 
     void OnTriggerEnter(Collider other)
