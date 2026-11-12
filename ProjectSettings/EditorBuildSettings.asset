@@ -8,6 +8,15 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/_Project/Scenes/SampleScene.unity
     guid: 99c9720ab356a0642a771bea13969a05
+  - enabled: 0
+    path: Assets/_Project/Scenes/Floor1_ComputingCenter.unity
+    guid: a53b70246c9764f5ab2b9813960702a8
+  - enabled: 1
+    path: Assets/_Project/Scenes/Stufenhalle.unity
+    guid: 17ac2bd544ddf419994c0e7a363e3fd1
+  - enabled: 1
+    path: Assets/_Project/Scenes/Surface.unity
+    guid: 7abcbd9b26452a440930c686c08fa7be
   m_configObjects:
     com.unity.dt.app-ui: {fileID: 11400000, guid: 1b1c20d82303e4b5781c3ef50ac1449f, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
