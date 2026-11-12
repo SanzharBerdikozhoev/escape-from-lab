@@ -8,22 +8,26 @@ using UnityEngine;
 
 public class MainFan : MonoBehaviour
 {
-    [Header("Wind")]
+
+    // I hate Header Attribute
+
+    // [Header("Wind")]
     public float windStrength = 100f;      // Kraft pro m² Fläche bei voller Leistung, im Strahlkern
 
-    [Header("Abschwächung mit Abstand")]
-    public float coreLength = 1.5f;  
-    
-    [Header("Leistung")]                                         
+    // [Header("Abschwächung mit Abstand")]
+    public float coreLength = 1.5f;
+
+    // [Header("Leistung")]                                         
     public bool alwaysFullPower = false;
 
-    [Header("Debug")]
+    // [Header("Debug")]
     public bool showDebug = true;
 
     float power = 0f;
 
     // Andere Skripte können die Leistung lesen, aber nicht ändern.
-    public float Power{
+    public float Power
+    {
         get { return power; }
     }
 
