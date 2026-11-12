@@ -12,11 +12,9 @@ public class CryoWakeUp : MonoBehaviour
     [SerializeField] Volume blurVolume;
     [SerializeField] Graphic eyelids;
 
-    [Header("Timing")]
     [SerializeField] float darkDuration = 1.5f;
     [SerializeField] float clearVisionDuration = 5f;
 
-    [Header("Head")]
     [SerializeField] Vector3 startHeadTilt = new Vector3(14f, 0f, 9f);
 
     static readonly int openId = Shader.PropertyToID("_Open");

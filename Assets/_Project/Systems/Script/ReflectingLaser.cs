@@ -5,7 +5,7 @@ public class ReflectingLaser : MonoBehaviour
 {
     public float maxDistance = 30f;
     public int maxBounces = 8;
-
+    [SerializeField] bool killsPlayer = true;
     LineRenderer line;
     readonly List<Vector3> points = new List<Vector3>();
 
@@ -31,6 +31,10 @@ public class ReflectingLaser : MonoBehaviour
                 points.Add(origin + direction * left);
                 break;
             }
+
+            PlayerRespawn respawn = hit.collider.GetComponentInParent<PlayerRespawn>();
+            if (killsPlayer && respawn != null)
+                respawn.Die();
 
             points.Add(hit.point);
             left -= hit.distance;
