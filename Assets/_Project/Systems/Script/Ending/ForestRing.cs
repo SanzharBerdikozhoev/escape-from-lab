@@ -4,20 +4,20 @@ using UnityEngine.Rendering;
 public class ForestRing : MonoBehaviour
 {
     [Header("Welche Objekte")]
-    [SerializeField] GameObject[] treePrefabs;   // модели для расстановки
+    [SerializeField] GameObject[] treePrefabs;   
 
     [Header("Wie viel und wo")]
     [SerializeField] int treeCount = 800;
-    [SerializeField] float minRadius = 350f;     // ближний край кольца
-    [SerializeField] float maxRadius = 480f;     // дальний край кольца
+    [SerializeField] float minRadius = 350f;     
+    [SerializeField] float maxRadius = 480f;     
 
     [Header("Size")]
     [SerializeField] float baseScale = 3f;
     [SerializeField] float minScaleFactor = 0.8f;
     [SerializeField] float maxScaleFactor = 1.4f;
 
-    [Header("Verbotene Zones (z.B. road)")]
-    [SerializeField] Collider[] noSpawnZones;    // например, дорога
+    [Header("Verbotene Zones")]
+    [SerializeField] Collider[] noSpawnZones;    
     [SerializeField] float zoneMargin = 1f;      // отступ от края зоны в метрах
 
     [Header("Andere")]
