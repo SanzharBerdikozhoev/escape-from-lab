@@ -3619,7 +3619,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 06165598cf69b674fb752c2eeb0b2b01, type: 2}
+  - {fileID: 2100000, guid: a3c1d3fa412b6b641b7ab4577cbdf162, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -29605,6 +29605,40 @@ Mesh:
       - serializedVersion: 1
         m_IndexStart: 0
         m_IndexCount: 0
+--- !u!1 &1296845436 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5245965213173915226, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+  m_PrefabInstance: {fileID: 1772170335}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1296845437
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1296845436}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1298563830
 GameObject:
   m_ObjectHideFlags: 0
@@ -38511,26 +38545,6 @@ PrefabInstance:
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
       objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
-    - target: {fileID: 595615083510013457, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
-    - target: {fileID: 1095613133475504779, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
-    - target: {fileID: 2252681281518251104, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
-    - target: {fileID: 3939625242406657908, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
-    - target: {fileID: 7436996168402238918, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
     - target: {fileID: 121154472696996542, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -38571,6 +38585,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1060704687}
+    - target: {fileID: 595615083510013457, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
     - target: {fileID: 673277166555253357, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -38615,6 +38633,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1402806010}
+    - target: {fileID: 1095613133475504779, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
     - target: {fileID: 1169913593536503087, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -38643,6 +38665,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1998804464}
+    - target: {fileID: 2252681281518251104, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
     - target: {fileID: 2320570093044774275, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1
@@ -38799,6 +38825,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 626720842}
+    - target: {fileID: 3939625242406657908, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
     - target: {fileID: 4071431312705276939, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -39019,6 +39049,10 @@ PrefabInstance:
       propertyPath: m_Mesh
       value: 
       objectReference: {fileID: 1034100300}
+    - target: {fileID: 7436996168402238918, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: 8e78e89323f164d4dabca92aab0baa3b, type: 2}
     - target: {fileID: 7559175004102944123, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       propertyPath: m_Mesh
       value: 
@@ -39111,6 +39145,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3043203873365166357, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1772170340}
+    - targetCorrespondingSourceObject: {fileID: 5245965213173915226, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1296845437}
   m_SourcePrefab: {fileID: 100100000, guid: cb26789a4e6e903439471e1cd0b47e74, type: 3}
 --- !u!1 &1772170336 stripped
 GameObject:
