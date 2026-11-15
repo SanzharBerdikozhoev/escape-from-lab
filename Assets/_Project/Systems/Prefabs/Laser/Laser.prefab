@@ -67,7 +67,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 2ff39c64fe8168f4d92e020fdb02ccd1, type: 2}
+  - {fileID: 2100000, guid: 534b02b6683b2b243b208af63815cc8e, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -275,6 +275,7 @@ MonoBehaviour:
   growColor: {r: 0.7, g: 1, b: 1, a: 1}
   shrinkColor: {r: 1, g: 0.55, b: 0.1, a: 1}
   refuseColor: {r: 1, g: 0.1, b: 0.1, a: 1}
+  killColor: {r: 1, g: 0, b: 0, a: 1}
   width: 0.1
   flashWidth: 0.24
   flashDuration: 0.3
