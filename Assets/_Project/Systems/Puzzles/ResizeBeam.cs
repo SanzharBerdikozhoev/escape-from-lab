@@ -5,7 +5,7 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class ResizeBeam : MonoBehaviour
 {
-    public enum Mode { Grow, Shrink }
+    public enum Mode { Grow, Shrink, Kill }
 
     [SerializeField] Mode mode = Mode.Grow;
     [SerializeField] float range = 10f;
@@ -15,6 +15,7 @@ public class ResizeBeam : MonoBehaviour
     [SerializeField] Color growColor = new Color(0.7f, 1f, 1f);
     [SerializeField] Color shrinkColor = new Color(1f, 0.55f, 0.1f);
     [SerializeField] Color refuseColor = new Color(1f, 0.1f, 0.1f);
+    [SerializeField] Color killColor = new Color(1f, 0f, 0f);
 
     [Header("Look")]
     [SerializeField] float width = 0.15f;
@@ -39,7 +40,12 @@ public class ResizeBeam : MonoBehaviour
     static readonly int baseColorId = Shader.PropertyToID("_BaseColor");
     static readonly int emissionId = Shader.PropertyToID("_EmissionColor");
 
-    Color BeamColor => mode == Mode.Grow ? growColor : shrinkColor;
+    Color BeamColor => mode switch
+    {
+        Mode.Grow => growColor,
+        Mode.Shrink => shrinkColor,
+        _ => killColor
+    };
 
     void Awake()
     {
@@ -103,7 +109,7 @@ public class ResizeBeam : MonoBehaviour
     // Also called by a VentPoint: inside a vent the object's collider is off, so the ray can't see it.
     public bool Apply(Scalable target)
     {
-        if (!isActive)
+        if (!isActive || mode == Mode.Kill)
             return false;
 
         // Comparing steps rather than trusting a return value: Shrink() reports nothing.
