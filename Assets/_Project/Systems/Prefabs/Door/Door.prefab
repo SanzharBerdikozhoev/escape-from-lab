@@ -52,6 +52,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DoorGroup
   isOpen: 1
+  lamp: {fileID: 0}
 --- !u!82 &2823345793324405307
 AudioSource:
   m_ObjectHideFlags: 0
@@ -2939,7 +2940,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 54924da97bd737342a4a2f41459b5ca0, type: 2}
+  - {fileID: 2100000, guid: c0bf8bd8da690f144831de5a0124662f, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

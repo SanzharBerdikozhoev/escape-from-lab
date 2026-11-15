@@ -17,18 +17,18 @@ public class ControlsHint : MonoBehaviour
 
     string[] titles =
     {
-        "UMSEHEN",
-        "BEWEGEN",
-        "SPRINGEN",
-        "INTERAGIEREN"
+        "LOOK AROUND",
+        "MOVE",
+        "JUMP",
+        "INTERACT"
     };
 
     string[] descriptions =
     {
-        "Bewege die Maus, um dich umzusehen",
-        "Benutze W, A, S, D zum Laufen",
-        "Drücke die Leertaste zum Springen",
-        "Drücke E, um Objekte zu benutzen"
+        "Move the mouse to look around",
+        "Use W, A, S, D to move",
+        "Press Space to jump",
+        "Press E to interact with objects"
     };
 
     int step = 0;      // which hint is shown right now
