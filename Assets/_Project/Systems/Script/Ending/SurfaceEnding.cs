@@ -113,7 +113,7 @@ public class SurfaceEnding : MonoBehaviour
         }
     }
 
-    // Wind und Brummen verklingen, das Bild wird schwarz
+    // Wind und Alert verklingen, das Bild wird schwarz
     IEnumerator FadeToBlack()
     {
         StartCoroutine(FadeAudio(windSource, 0f, fadeDuration));
@@ -142,16 +142,15 @@ public class SurfaceEnding : MonoBehaviour
 
     // ───────────────────── Kamera ─────────────────────
 
-    // Kamera fliegt vom Kopf des Helden nach oben und neigt sich zum Horizont
     IEnumerator CameraRise()
     {
         Transform cam = cutsceneCamera.transform;
         Vector3 center = player.position;
 
-        Vector3 startPosition = center + new Vector3(0f, startHeight, 0f);
+        Vector3 startPosition = center + new Vector3(0f, startHeight, 0f); //3 m nach oben
         Vector3 endPosition = center + EndOffset();
 
-        float startPitch = 90f; // senkrecht nach unten
+        float startPitch = 90f; 
 
         float t = 0f;
         while (t < 1f)
