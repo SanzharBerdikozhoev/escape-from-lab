@@ -19,7 +19,6 @@ public class LevelExit : MonoBehaviour
 
         int next = SceneManager.GetActiveScene().buildIndex + 1;
 
-        // Уровни закончились: обратно в меню.
         if (next >= SceneManager.sceneCountInBuildSettings)
             next = 0;
 
