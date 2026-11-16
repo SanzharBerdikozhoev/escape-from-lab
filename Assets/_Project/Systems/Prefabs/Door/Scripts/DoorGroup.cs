@@ -27,7 +27,6 @@ public class DoorGroup : MonoBehaviour
                 leaf.Close();
         }
 
-        // Лампа: зелёная, когда открыто, красная, когда закрыто.
         if (lamp != null)
         {
             if (isOpen)

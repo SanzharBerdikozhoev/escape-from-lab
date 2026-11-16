@@ -33,21 +33,20 @@ public class BeamLight : MonoBehaviour
     {
         Vector3 start = line.GetPosition(0);
         Vector3 end = line.GetPosition(1);
-        Vector3 dir = (end - start).normalized;
-        float length = Vector3.Distance(start, end);
         Color color = line.startColor;
 
-        hitLight.transform.position = end - dir * 0.1f;
+        hitLight.transform.position = Vector3.MoveTowards(end, start, 0.1f);
         hitLight.color = color;
         hitLight.intensity = hitIntensity;
         hitLight.range = hitRange;
 
         if (alongLight != null)
         {
+            float length = Vector3.Distance(start, end);
             alongLight.transform.position = (start + end) / 2f;
             alongLight.color = color;
             alongLight.intensity = alongIntensity;
-            alongLight.range = length / 2f + 0.5f;
+            alongLight.range = length / 2f;
         }
     }
 }
