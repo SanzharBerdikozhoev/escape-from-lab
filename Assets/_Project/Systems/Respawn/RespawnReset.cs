@@ -45,7 +45,7 @@ public class RespawnReset : MonoBehaviour
             savedStep = scalable.Step;
     }
 
-    void Restore()
+    public void Restore()
     {
         if (scalable != null)
             scalable.SetStepInstantly(savedStep);

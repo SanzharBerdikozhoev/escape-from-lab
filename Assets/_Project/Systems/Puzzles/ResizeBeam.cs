@@ -5,17 +5,19 @@ using UnityEngine;
 [RequireComponent(typeof(LineRenderer))]
 public class ResizeBeam : MonoBehaviour
 {
-    public enum Mode { Grow, Shrink, Kill }
+    public enum Mode { Grow, Shrink, Kill, Dissolve }
 
     [SerializeField] Mode mode = Mode.Grow;
     [SerializeField] float range = 10f;
     [SerializeField] LayerMask mask = ~0;
+    [SerializeField] float thickness = 0f;   // > 0: sweeps a sphere of this radius, so a thrown cube can't slip past the line
 
     [Header("Colors (match PrismaBeam)")]
     [SerializeField] Color growColor = new Color(0.7f, 1f, 1f);
     [SerializeField] Color shrinkColor = new Color(1f, 0.55f, 0.1f);
     [SerializeField] Color refuseColor = new Color(1f, 0.1f, 0.1f);
     [SerializeField] Color killColor = new Color(1f, 0f, 0f);
+    [SerializeField] Color dissolveColor = new Color(0.8f, 0.45f, 1f);
 
     [Header("Look")]
     [SerializeField] float width = 0.15f;
@@ -25,6 +27,9 @@ public class ResizeBeam : MonoBehaviour
     [Header("Core (optional)")]
     [SerializeField] Renderer core;                // the ball in the emitter; glows in the beam's colour
     [SerializeField] float coreGlow = 2f;          // emission strength of the ball
+    [SerializeField] Material coreIdleMaterial;    // optional: the ball while the beam is off (say, plain blue), instead of black
+
+    Material coreLitMaterial;                      // the ball's own material, used while the beam is on
 
     [SerializeField] bool isActive = true;
     [SerializeField] bool killsPlayer = true;
@@ -44,6 +49,7 @@ public class ResizeBeam : MonoBehaviour
     {
         Mode.Grow => growColor,
         Mode.Shrink => shrinkColor,
+        Mode.Dissolve => dissolveColor,
         _ => killColor
     };
 
@@ -54,6 +60,7 @@ public class ResizeBeam : MonoBehaviour
         line.useWorldSpace = true;
         line.textureMode = LineTextureMode.Tile;   // BeamGlow reads uv.x as metres for its pulses
         length = range;
+        if (core != null) coreLitMaterial = core.sharedMaterial;
 
         if (isActive) Activate();
         else Deactivate();
@@ -72,9 +79,15 @@ public class ResizeBeam : MonoBehaviour
         Scalable hit = null;
         length = range;
 
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit info, range, mask, QueryTriggerInteraction.Ignore))
+        bool struck = thickness > 0f
+            ? Physics.SphereCast(transform.position, thickness, transform.forward, out RaycastHit info, range, mask, QueryTriggerInteraction.Ignore)
+            : Physics.Raycast(transform.position, transform.forward, out info, range, mask, QueryTriggerInteraction.Ignore);
+
+        if (struck)
         {
-            length = info.distance;
+            // A sphere cast reports where the sphere's centre stopped, a thickness short of the surface;
+            // draw the line on to the contact point instead.
+            length = thickness > 0f ? Vector3.Dot(info.point - transform.position, transform.forward) : info.distance;
 
             PlayerRespawn respawn = info.collider.GetComponentInParent<PlayerRespawn>();
             if (killsPlayer && respawn != null)
@@ -82,6 +95,14 @@ public class ResizeBeam : MonoBehaviour
 
             if (info.rigidbody != null)
                 hit = info.rigidbody.GetComponent<Scalable>();
+        }
+
+        // Every touch counts here, not just the first: a cube must never get through.
+        if (mode == Mode.Dissolve)
+        {
+            if (hit != null)
+                CubeDissolveZone.Dissolve(info.rigidbody);
+            return;
         }
 
         if (hit == current)
@@ -96,6 +117,8 @@ public class ResizeBeam : MonoBehaviour
     {
         isActive = true;
         line.enabled = true;
+        if (core != null && coreLitMaterial != null)
+            core.sharedMaterial = coreLitMaterial;
     }
 
     public void Deactivate()
@@ -103,13 +126,25 @@ public class ResizeBeam : MonoBehaviour
         isActive = false;
         current = null;
         line.enabled = false;
+        ShowIdleCore();
+    }
+
+    // Off: the idle material if there is one (so the emitter still says what it does), black otherwise.
+    void ShowIdleCore()
+    {
+        if (core != null && coreIdleMaterial != null)
+        {
+            core.sharedMaterial = coreIdleMaterial;
+            core.SetPropertyBlock(null);
+            return;
+        }
         PaintCore(Color.black);
     }
 
     // Also called by a VentPoint: inside a vent the object's collider is off, so the ray can't see it.
     public bool Apply(Scalable target)
     {
-        if (!isActive || mode == Mode.Kill)
+        if (!isActive || mode == Mode.Kill || mode == Mode.Dissolve)
             return false;
 
         // Comparing steps rather than trusting a return value: Shrink() reports nothing.
@@ -164,7 +199,8 @@ public class ResizeBeam : MonoBehaviour
         if (TryGetComponent(out LineRenderer lineRenderer))
             lineRenderer.enabled = isActive;
 
-        PaintCore(isActive ? BeamColor : Color.black);
+        if (isActive || coreIdleMaterial == null)
+            PaintCore(isActive ? BeamColor : Color.black);
     }
 
     // Property block rather than the material: every emitter shares the ball's material.
