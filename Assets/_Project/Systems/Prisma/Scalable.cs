@@ -9,6 +9,7 @@ public class Scalable : MonoBehaviour
     public float baseMass = 5f;                        // mass at size M, kg
     [Range(0, 2)] public int startStep = 1;            // 0 = S, 1 = M, 2 = L
     [Range(0, 2)] public int maxStep = 2;              // largest size this object may reach
+    [Range(0, 2)] public int minStep = 0;              // smallest size it may shrink to, however often a beam fires
     public float scaleSpeed = 1.5f;                    // how fast the factor changes, per second
 
     static readonly float[] factors = { 0.5f, 1f, 2f };
@@ -30,6 +31,9 @@ public class Scalable : MonoBehaviour
     float TargetFactor => factors[Step];
 
     int MaxStep => Mathf.Clamp(maxStep, 0, factors.Length - 1);
+    int MinStep => Mathf.Clamp(minStep, 0, MaxStep);
+
+    public bool CanShrink => Step > MinStep;
 
     const float skin = 0.02f;                          // so resting on the floor is not a collision
     const int attempts = 4;                            // shift-and-retest tries before giving up
@@ -46,7 +50,7 @@ public class Scalable : MonoBehaviour
         box = GetComponent<BoxCollider>();
         baseSize = transform.localScale;   // size in the editor = size M
         factor = 1f;
-        Step = Mathf.Clamp(startStep, 0, MaxStep);
+        Step = Mathf.Clamp(startStep, MinStep, MaxStep);
         Apply(TargetFactor);               // the starting size is set at once, not animated
     }
 
@@ -78,11 +82,11 @@ public class Scalable : MonoBehaviour
         return true;
     }
 
-    public void Shrink() { Step = Mathf.Max(Step - 1, 0); }
+    public void Shrink() { Step = Mathf.Max(Step - 1, MinStep); }
 
     public void SetStepInstantly(int step)
     {
-        Step = Mathf.Clamp(step, 0, MaxStep);
+        Step = Mathf.Clamp(step, MinStep, MaxStep);
         Apply(TargetFactor);
     }
 

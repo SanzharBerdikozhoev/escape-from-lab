@@ -12,6 +12,9 @@ public class PlateSensor : MonoBehaviour
     [SerializeField] UnityEvent onPressed;
     [SerializeField] UnityEvent onReleased;
 
+    // Colliders rather than bodies: one that is switched off or deactivated (a VentilationTube does that
+    // to whatever it carries away) never gets an OnTriggerExit, so it has to be dropped by hand.
+    readonly HashSet<Collider> touching = new HashSet<Collider>();
     readonly HashSet<Rigidbody> bodies = new HashSet<Rigidbody>();
 
     bool isPressed;
@@ -35,18 +38,20 @@ public class PlateSensor : MonoBehaviour
     void OnTriggerEnter(Collider other)
     {
         if (other.attachedRigidbody != null)
-            bodies.Add(other.attachedRigidbody);
+            touching.Add(other);
     }
 
-    void OnTriggerExit(Collider other)
-    {
-        if (other.attachedRigidbody != null)
-            bodies.Remove(other.attachedRigidbody);
-    }
+    void OnTriggerExit(Collider other) => touching.Remove(other);
 
     void Update()
     {
-        bodies.RemoveWhere(body => body == null);
+        touching.RemoveWhere(c => c == null || !c.enabled || !c.gameObject.activeInHierarchy);
+
+        // A body with several colliders on the plate still counts once.
+        bodies.Clear();
+        foreach (Collider c in touching)
+            if (c.attachedRigidbody != null)
+                bodies.Add(c.attachedRigidbody);
 
         float mass = 0f;
         foreach (Rigidbody body in bodies)
@@ -63,14 +68,15 @@ public class PlateSensor : MonoBehaviour
 
         isPressed = pressed;
 
+        // A second sensor on the same plate (another threshold) has no button of its own.
         if (isPressed)
         {
-            button.Press();
+            if (button != null) button.Press();
             onPressed.Invoke();
         }
         else
         {
-            button.Release();
+            if (button != null) button.Release();
             onReleased.Invoke();
         }
     }

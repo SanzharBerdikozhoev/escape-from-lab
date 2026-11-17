@@ -194,7 +194,7 @@ public class Prisma : MonoBehaviour
         }
         else
         {
-            if (scalable.Step == 0)
+            if (!scalable.CanShrink)
             {
                 Refused?.Invoke(body);
                 return;

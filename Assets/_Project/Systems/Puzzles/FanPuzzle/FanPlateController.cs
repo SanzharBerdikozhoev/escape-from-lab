@@ -25,8 +25,10 @@ public class FanPlateController : MonoBehaviour
 
     void UpdateFan()
     {
-        pressedPlates = Mathf.Clamp(pressedPlates, 0, plateCount);
-        float power = (float)pressedPlates / plateCount;
+        // The count itself is not capped: with more plates than plateCount, releasing one of
+        // them must not drop the power while enough others are still pressed.
+        pressedPlates = Mathf.Max(pressedPlates, 0);
+        float power = (float)Mathf.Min(pressedPlates, plateCount) / plateCount;
         mainFan.SetPower(power);
     }
 }
