@@ -31,6 +31,14 @@ public class BeamLight : MonoBehaviour
 
     void LateUpdate()
     {
+        // A beam that is switched off (its line hidden) gives no light either.
+        bool on = line.enabled;
+        hitLight.enabled = on;
+        if (alongLight != null)
+            alongLight.enabled = on;
+        if (!on)
+            return;
+
         Vector3 start = line.GetPosition(0);
         Vector3 end = line.GetPosition(1);
         Color color = line.startColor;

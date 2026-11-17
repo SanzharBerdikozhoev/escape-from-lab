@@ -919,7 +919,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 52c27e8f545013b49bf780ab69b0cce4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MainMenu
-  gameSceneName: SampleScene
+  gameSceneName: Floor3
   settingsPanel: {fileID: 1899286204}
 --- !u!114 &597644057
 MonoBehaviour:

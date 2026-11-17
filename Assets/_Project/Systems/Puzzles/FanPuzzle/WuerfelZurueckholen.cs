@@ -7,7 +7,7 @@ public class WuerfelZurueckholen : MonoBehaviour, IUsable
     public Rigidbody[] cubes;      // all cubes that can fall into the maze
     public BoxCollider mazeZone;   // trigger covering the maze (NOT the plate)
 
-    public string Hint => "Würfel zurückholen";
+    public string Hint => "Bring cubes back";
 
     Vector3[] startPositions;
     Quaternion[] startRotations;

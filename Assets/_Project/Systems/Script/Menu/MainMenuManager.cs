@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class MainMenu : MonoBehaviour
 {
-    public string gameSceneName = "Ebene1_Leitzentrale";
+    public string gameSceneName = "Floor3";   // the game starts on the lowest floor
 
     public GameObject settingsPanel;
 

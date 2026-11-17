@@ -5,7 +5,7 @@ public class ExitHatch : MonoBehaviour, IUsable
 {
     [SerializeField] string sceneName = "Surface";
 
-    public string Hint => "Aussteigen";
+    public string Hint => "Exit";
 
     public void Use()
     {

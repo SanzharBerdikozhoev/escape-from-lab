@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
+using UnityEngine.InputSystem;
 
 // Steuert das Finale an der Oberfläche:
 // Umsehen → Zwischensequenz mit aufsteigender Kamera → Abblende → Endtext
@@ -43,6 +44,16 @@ public class SurfaceEnding : MonoBehaviour
 
     [Header("Nach dem Abspann")]
     [SerializeField] string sceneAfterCredits = "";    // leer = beim Endtext bleiben
+    [SerializeField] string menuScene = "MainMenu";    // Esc beim Endtext führt hierher zurück
+
+    bool creditsShown;                                  // ab jetzt darf Esc zurück ins Menü
+
+    void Update()
+    {
+        var keyboard = Keyboard.current;
+        if (creditsShown && keyboard != null && keyboard.escapeKey.wasPressedThisFrame)
+            SceneManager.LoadScene(menuScene);
+    }
 
 
     // ───────────────────── Start ─────────────────────
@@ -126,6 +137,7 @@ public class SurfaceEnding : MonoBehaviour
     {
         Cursor.lockState = CursorLockMode.None;
         Cursor.visible = true;
+        creditsShown = true;
 
         StartCoroutine(FadeAudio(musicSource, musicVolume, 3f));
         yield return Fade(credits, 2f);

@@ -14,6 +14,9 @@ public class IntroSequence : MonoBehaviour
 
     bool skipped;
 
+    // CryoWakeUp waits for this: the eyes open only after the intro.
+    public bool Finished { get; private set; }
+
     void Start()
     {
         StartCoroutine(PlayIntro());
@@ -59,5 +62,6 @@ public class IntroSequence : MonoBehaviour
         blackScreen.gameObject.SetActive(false);
         player.enabled = true;
         controlsHint.enabled = true;
+        Finished = true;
     }
 }
