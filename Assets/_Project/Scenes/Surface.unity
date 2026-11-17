@@ -287,6 +287,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 1286743470652007440, guid: 87e9163080c93454faa1aa2dbf4eb075, type: 3}
+      propertyPath: m_CullingMask.m_Bits
+      value: 183
+      objectReference: {fileID: 0}
     - target: {fileID: 5569884187994156341, guid: 87e9163080c93454faa1aa2dbf4eb075, type: 3}
       propertyPath: m_Dithering
       value: 1
@@ -526,7 +530,7 @@ Camera:
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 119
   m_RenderingPath: -1
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0

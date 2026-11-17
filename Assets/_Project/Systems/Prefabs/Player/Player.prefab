@@ -1681,7 +1681,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Interaction
   range: 2.5
-  promptText: {fileID: 0}
+  promptText: {fileID: 5994877801373447816}
 --- !u!1 &8999941960230944657
 GameObject:
   m_ObjectHideFlags: 0
