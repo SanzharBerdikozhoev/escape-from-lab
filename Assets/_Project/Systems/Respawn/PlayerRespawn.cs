@@ -13,6 +13,8 @@ public class PlayerRespawn : MonoBehaviour
     [SerializeField] float fallHeight = 1.3f;
     [SerializeField] float fallRoll = 75f;
 
+    [SerializeField] AudioClip fallSound;
+
     // [Header("Death screen")]
     [SerializeField] CanvasGroup deathScreen;
     [SerializeField] Image blackout;
@@ -105,6 +107,9 @@ public class PlayerRespawn : MonoBehaviour
             cameraTransform.localPosition = Vector3.Lerp(cameraStandPosition, lyingPosition, fall);
             SetBlackout(darknessAfterFall * t);
         });
+
+        if (fallSound != null)
+            AudioSource.PlayClipAtPoint(fallSound, cameraTransform.position);
 
         yield return Animate(darkenDuration, t => SetBlackout(Mathf.Lerp(darknessAfterFall, 1f, t)));
 

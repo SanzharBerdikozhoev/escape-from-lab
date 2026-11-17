@@ -34,6 +34,8 @@ public class ResizeBeam : MonoBehaviour
     [SerializeField] bool isActive = true;
     [SerializeField] bool killsPlayer = true;
 
+    [SerializeField] AudioClip resizeSound;
+
     LineRenderer line;
     Prisma prisma;
     Scalable current;          // what the beam already acted on; untouched again until it leaves
@@ -156,6 +158,9 @@ public class ResizeBeam : MonoBehaviour
             else target.Shrink();
         }
         bool changed = target.Step != before;
+
+        if (changed && resizeSound != null)
+            AudioSource.PlayClipAtPoint(resizeSound, target.transform.position);
 
         Flash(changed ? BeamColor : refuseColor);
 

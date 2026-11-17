@@ -1101,6 +1101,7 @@ GameObject:
   - component: {fileID: 4575683556168862564}
   - component: {fileID: 5157462082290948979}
   - component: {fileID: 215940374394357296}
+  - component: {fileID: 4360382345749418685}
   m_Layer: 0
   m_Name: PrismaCube
   m_TagString: Untagged
@@ -3489,3 +3490,20 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 0
   m_CollisionDetection: 0
+--- !u!114 &4360382345749418685
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8345282061565766510}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 163a507ba44244bc9dac6dce87048a4b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ImpactSound
+  clips:
+  - {fileID: 8300000, guid: d19f6791bb6b47a793f72baa16ba0f05, type: 3}
+  - {fileID: 8300000, guid: d3b9be7296d74c5aadbce88f17cf5e4d, type: 3}
+  minSpeed: 1
+  maxSpeed: 8
