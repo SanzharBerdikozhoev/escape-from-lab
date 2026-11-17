@@ -2,51 +2,47 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
-using TMPro;
 
 // Steuert das Finale an der Oberfläche:
-// Umsehen → Zwischensequenz mit aufsteigender Kamera → Systemmeldung → Abblende → Abspann
+// Umsehen → Zwischensequenz mit aufsteigender Kamera → Abblende → Endtext
 public class SurfaceEnding : MonoBehaviour
 {
     [Header("Zeitablauf (Sekunden)")]
-    [SerializeField] float delayBeforeCutscene = 12f;    // wie lange sich der Spieler frei umsieht
-    [SerializeField] float riseDuration = 16f;           // Dauer des Kameraaufstiegs
-    [SerializeField] float messageDelayInCutscene = 7f;  // nach wie vielen Sekunden des Aufstiegs die Meldung erscheint
-    [SerializeField] float colorLossDuration = 2f;       // wie schnell die Welt ihre Farbe verliert
-    [SerializeField] float messageDuration = 4f;         // wie lange die Meldung sichtbar bleibt
-    [SerializeField] float fadeDuration = 3f;            // Abblende ins Schwarze
-    [SerializeField] float creditsDuration = 8f;         // wie lange der Abspann angezeigt wird
+    [SerializeField] float delayBeforeCutscene = 12f;  // wie lange sich der Spieler frei umsieht
+    [SerializeField] float riseDuration = 16f;         // Dauer des Kameraaufstiegs
+    [SerializeField] float colorLossDelay = 7f;        // nach wie vielen Sekunden des Aufstiegs die Farbe verschwindet
+    [SerializeField] float colorLossDuration = 2f;     // wie schnell die Welt ihre Farbe verliert
+    [SerializeField] float fadeDuration = 3f;          // Abblende ins Schwarze
+    [SerializeField] float creditsDuration = 8f;       // wie lange der Endtext angezeigt wird
 
     [Header("Kameras und Spieler")]
     [SerializeField] Transform player;
     [SerializeField] Camera playerCamera;
     [SerializeField] Camera cutsceneCamera;
     [SerializeField] GameObject cutsceneBody;
-    [SerializeField] MonoBehaviour playerControl;        // optional
+    [SerializeField] MonoBehaviour playerControl;      // optional
 
     [Header("Kamerabewegung")]
-    [SerializeField] float riseYaw = 17f;                // Blickrichtung um die Hochachse (zum Riesenbaum)
-    [SerializeField] float startHeight = 3f;             // Höhe über dem Helden am Anfang
-    [SerializeField] float endHeight = 180f;             // Höhe am Ende
-    [SerializeField] float endBackDistance = 120f;       // wie weit die Kamera nach hinten fährt
-    [SerializeField] float endPitch = 20f;               // Neigung nach unten am Ende (90 = senkrecht nach unten)
+    [SerializeField] float riseYaw = 17f;              // Blickrichtung um die Hochachse (zum Riesenbaum)
+    [SerializeField] float startHeight = 3f;           // Höhe über dem Helden am Anfang
+    [SerializeField] float endHeight = 180f;           // Höhe am Ende
+    [SerializeField] float endBackDistance = 120f;     // wie weit die Kamera nach hinten fährt
+    [SerializeField] float endPitch = 20f;             // Neigung nach unten am Ende (90 = senkrecht nach unten)
 
     [Header("Oberfläche und Farbe")]
-    [SerializeField] TMP_Text systemText;
     [SerializeField] CanvasGroup blackScreen;
-    [SerializeField] CanvasGroup credits;
-    [SerializeField] Volume breachVolume;                // optional
+    [SerializeField] CanvasGroup credits;              // Gruppe mit dem Endtext
+    [SerializeField] Volume breachVolume;              // optional: leer = Welt bleibt farbig
 
     [Header("Ton (alles optional)")]
     [SerializeField] AudioSource windSource;
     [SerializeField] AudioSource droneSource;
-    [SerializeField] AudioSource alertSource;
     [SerializeField] AudioSource musicSource;
     [SerializeField] float droneVolume = 0.6f;
     [SerializeField] float musicVolume = 0.7f;
 
     [Header("Nach dem Abspann")]
-    [SerializeField] string sceneAfterCredits = "";      // leer = im Abspann bleiben
+    [SerializeField] string sceneAfterCredits = "";    // leer = beim Endtext bleiben
 
 
     // ───────────────────── Start ─────────────────────
@@ -61,14 +57,17 @@ public class SurfaceEnding : MonoBehaviour
     // Der gesamte Ablauf des Finales – Schritt für Schritt
     IEnumerator PlayEnding()
     {
-        yield return new WaitForSeconds(delayBeforeCutscene);    // 1. Spieler sieht sich um
-        StartCutscene();                                         // 2. Kamera wechseln, Aufstieg beginnt
-        yield return new WaitForSeconds(messageDelayInCutscene); // 3. Kamera steigt, Warten auf die Meldung
-        yield return ShowSystemMessage();                        // 4. Meldung + Farbverlust
-        yield return new WaitForSeconds(messageDuration);
-        yield return FadeToBlack();                              // 5. Abblende
-        yield return ShowCredits();                              // 6. Abspann mit Musik
-        LoadNextScene();                                         // 7. optional: nächste Szene
+        yield return new WaitForSeconds(delayBeforeCutscene); // 1. Spieler sieht sich um
+        StartCutscene();                                      // 2. Kamera wechseln, Aufstieg beginnt
+
+        // 3. Kamera steigt; die Abblende beginnt so, dass sie mit dem Aufstieg endet
+        float waitTime = riseDuration - fadeDuration;
+        if (waitTime < 0f) waitTime = 0f;
+        yield return new WaitForSeconds(waitTime);
+
+        yield return FadeToBlack();                           // 4. Abblende
+        yield return ShowCredits();                           // 5. Endtext mit Musik
+        LoadNextScene();                                      // 6. optional: nächste Szene
     }
 
 
@@ -77,7 +76,6 @@ public class SurfaceEnding : MonoBehaviour
     // Am Anfang ist alles unsichtbar bzw. ausgeschaltet
     void HideEverything()
     {
-        systemText.alpha = 0f;
         blackScreen.alpha = 0f;
         credits.alpha = 0f;
         if (breachVolume != null) breachVolume.weight = 0f;
@@ -85,7 +83,7 @@ public class SurfaceEnding : MonoBehaviour
         cutsceneBody.SetActive(false);
     }
 
-    // Steuerung aus, Körper sichtbar, Kamera wechseln, Aufstieg und Brummen starten
+    // Steuerung aus, Körper sichtbar, Kamera wechseln, Aufstieg, Brummen und Farbverlust starten
     void StartCutscene()
     {
         Debug.Log("SurfaceEnding: Cutscene beginnt");
@@ -96,24 +94,26 @@ public class SurfaceEnding : MonoBehaviour
 
         StartCoroutine(CameraRise());                                      // läuft parallel
         StartCoroutine(FadeAudio(droneSource, droneVolume, riseDuration)); // Brummen schwillt an
+        StartCoroutine(ColorLoss());                                       // läuft parallel
     }
 
-    // Alarmsignal, Text erscheint, die Welt verliert gleichzeitig ihre Farbe
-    IEnumerator ShowSystemMessage()
+    // Optional: Die Welt verliert während des Aufstiegs langsam ihre Farbe
+    IEnumerator ColorLoss()
     {
-        if (alertSource != null) alertSource.Play();
+        if (breachVolume == null) yield break; // kein Volume → Welt bleibt farbig
+
+        yield return new WaitForSeconds(colorLossDelay);
 
         float t = 0f;
         while (t < 1f)
         {
             t = Progress(t, colorLossDuration);
-            systemText.alpha = t;
-            if (breachVolume != null) breachVolume.weight = t;
+            breachVolume.weight = t;
             yield return null; // einen Frame warten
         }
     }
 
-    // Wind und Alert verklingen, das Bild wird schwarz
+    // Wind und Brummen verklingen, das Bild wird schwarz
     IEnumerator FadeToBlack()
     {
         StartCoroutine(FadeAudio(windSource, 0f, fadeDuration));
@@ -121,7 +121,7 @@ public class SurfaceEnding : MonoBehaviour
         yield return Fade(blackScreen, fadeDuration);
     }
 
-    // Mauszeiger frei, Musik und Abspann einblenden
+    // Mauszeiger frei, Musik und Endtext einblenden
     IEnumerator ShowCredits()
     {
         Cursor.lockState = CursorLockMode.None;
@@ -142,15 +142,16 @@ public class SurfaceEnding : MonoBehaviour
 
     // ───────────────────── Kamera ─────────────────────
 
+    // Kamera fliegt vom Kopf des Helden nach oben und neigt sich zum Horizont
     IEnumerator CameraRise()
     {
         Transform cam = cutsceneCamera.transform;
         Vector3 center = player.position;
 
-        Vector3 startPosition = center + new Vector3(0f, startHeight, 0f); //3 m nach oben
+        Vector3 startPosition = center + new Vector3(0f, startHeight, 0f);
         Vector3 endPosition = center + EndOffset();
 
-        float startPitch = 90f; 
+        float startPitch = 90f; // senkrecht nach unten
 
         float t = 0f;
         while (t < 1f)
