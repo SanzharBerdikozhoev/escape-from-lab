@@ -8,12 +8,12 @@ public class PlayerRespawn : MonoBehaviour
 {
     [SerializeField] Behaviour[] disabledWhileDead;
 
-    [Header("Fall")]
+    // [Header("Fall")]
     [SerializeField] float fallDuration = 0.8f;
     [SerializeField] float fallHeight = 1.3f;
     [SerializeField] float fallRoll = 75f;
 
-    [Header("Death screen")]
+    // [Header("Death screen")]
     [SerializeField] CanvasGroup deathScreen;
     [SerializeField] Image blackout;
     [SerializeField] CanvasGroup title;

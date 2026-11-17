@@ -17,18 +17,18 @@ public class ControlsHint : MonoBehaviour
 
     string[] titles =
     {
-        "UMSEHEN",
-        "BEWEGEN",
-        "SPRINGEN",
-        "INTERAGIEREN"
+        "LOOK AROUND",
+        "MOVE",
+        "JUMP",
+        "INTERACT"
     };
 
     string[] descriptions =
     {
-        "Bewege die Maus, um dich umzusehen",
-        "Benutze W, A, S, D zum Laufen",
-        "Drücke die Leertaste zum Springen",
-        "Drücke E, um Objekte zu benutzen"
+        "Move the mouse to look around",
+        "Use W, A, S, D to move",
+        "Press Space to jump",
+        "Press E to interact with objects"
     };
 
     int step = 0;      // which hint is shown right now
@@ -51,22 +51,21 @@ public class ControlsHint : MonoBehaviour
         bool done = false;
         switch (step)
         {
-            case 0: // look around
+            case 0:
                 done = mouse.delta.ReadValue().sqrMagnitude > 25f;
                 break;
-            case 1: // walk
+            case 1:
                 done = keyboard.wKey.isPressed || keyboard.aKey.isPressed
                     || keyboard.sKey.isPressed || keyboard.dKey.isPressed;
                 break;
-            case 2: // jump
+            case 2: 
                 done = keyboard.spaceKey.wasPressedThisFrame;
                 break;
-            case 3: // use
+            case 3:
                 done = keyboard.eKey.wasPressedThisFrame;
                 break;
         }
 
-        // Next hint only if the action is done AND the hint was visible long enough
         if (done && shownTime >= minShowTime)
         {
             step++;

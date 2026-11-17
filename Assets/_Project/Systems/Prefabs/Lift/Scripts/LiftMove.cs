@@ -5,7 +5,7 @@ public class LiftMove : MonoBehaviour
     [Header("Lift")]
     public float height = 15.5f;
     public float speed = 1f;
-    public bool startOnPlay = false;  // true = the lift starts by itself when the game starts
+    public bool startOnPlay = false; 
 
     [Header("Cab doors (children of the lift)")]
     public Transform doorLeft;
@@ -29,8 +29,6 @@ public class LiftMove : MonoBehaviour
         top = bottom + Vector3.up * height;
         goUp = startOnPlay;
 
-        // The player can spawn already inside the cab (after a scene change).
-        // Then the doors must start closed instead of visibly closing on the first frames.
         rider = FindRiderInside();
         if (rider != null)
             goUp = true;
