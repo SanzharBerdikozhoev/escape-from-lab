@@ -18,7 +18,7 @@ public class SteamValve : MonoBehaviour, IUsable
     float startRate;
 
     // IUsable: text shown as "[E] ..."
-    public string Hint => closed ? "Ventil ist zu" : "Ventil schließen";
+    public string Hint => closed ? "Valve closed" : "Close valve";
 
     void Start()
     {

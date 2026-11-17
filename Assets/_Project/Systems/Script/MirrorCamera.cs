@@ -11,6 +11,17 @@ public class MirrorCamera : MonoBehaviour
     {
         playerCamera = Camera.main;
         mirrorCamera = GetComponent<Camera>();
+
+        // Every lift shares one render texture asset. With two lifts in a scene both cameras would
+        // draw into it and one mirror would show the other's reflection, so each mirror gets its own.
+        if (mirrorCamera.targetTexture != null)
+        {
+            var own = new RenderTexture(mirrorCamera.targetTexture.descriptor) { name = name + " Mirror" };
+            mirrorCamera.targetTexture = own;
+            Renderer view = mirror.GetComponent<Renderer>();
+            if (view != null)
+                view.material.mainTexture = own;   // .material is this renderer's own copy
+        }
     }
 
     void LateUpdate()

@@ -17,6 +17,8 @@ public class CryoWakeUp : MonoBehaviour
 
     [SerializeField] Vector3 startHeadTilt = new Vector3(14f, 0f, 9f);
 
+    [SerializeField] IntroSequence intro;   // optional: the intro (black screen and voice) comes first, then the eyes open
+
     static readonly int openId = Shader.PropertyToID("_Open");
 
     Material eyelidMaterial;
@@ -32,7 +34,7 @@ public class CryoWakeUp : MonoBehaviour
         eyelidMaterial = Instantiate(eyelids.material);
         eyelids.material = eyelidMaterial;
 
-        SetAwake(false);
+        SetControls(false);
         StartCoroutine(WakeUp());
     }
 
@@ -44,6 +46,15 @@ public class CryoWakeUp : MonoBehaviour
         head.localRotation = tilted;
         blurVolume.weight = 1f;
         SetEyes(0f);
+
+        // The intro runs on the HUD, so the HUD may only be hidden once the intro is over.
+        // The intro hands the controls back when it ends; they stay off until the eyes are open.
+        if (intro != null)
+        {
+            yield return new WaitUntil(() => intro.Finished);
+            SetControls(false);
+        }
+        SetHidden(false);
 
         yield return new WaitForSeconds(darkDuration);
 
@@ -61,7 +72,8 @@ public class CryoWakeUp : MonoBehaviour
 
         head.localRotation = Quaternion.identity;
         Finish();
-        SetAwake(true);
+        SetControls(true);
+        SetHidden(true);
     }
 
     IEnumerator MoveEyes(float from, float to, float duration)
@@ -90,11 +102,14 @@ public class CryoWakeUp : MonoBehaviour
         blurVolume.weight = 0f;
     }
 
-    void SetAwake(bool awake)
+    void SetControls(bool awake)
     {
         foreach (Behaviour behaviour in disabledWhileWaking)
             behaviour.enabled = awake;
+    }
 
+    void SetHidden(bool awake)
+    {
         foreach (GameObject hidden in hiddenWhileWaking)
             hidden.SetActive(awake);
     }
