@@ -283,6 +283,7 @@ MonoBehaviour:
   coreGlow: 2
   isActive: 1
   killsPlayer: 1
+  resizeSound: {fileID: 8300000, guid: 1f754342a33924a3791d8f8b5a9d7a90, type: 3}
 --- !u!1 &6324828376324745235
 GameObject:
   m_ObjectHideFlags: 0

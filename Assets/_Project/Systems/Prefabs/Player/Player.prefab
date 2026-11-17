@@ -105,6 +105,7 @@ MonoBehaviour:
   fallDuration: 0.8
   fallHeight: 1.3
   fallRoll: 75
+  fallSound: {fileID: 8300000, guid: e6e5416870ef473688a77470a688128b, type: 3}
   deathScreen: {fileID: 7290568592365713988}
   blackout: {fileID: 2785171588244177418}
   title: {fileID: 3851829219834461151}
