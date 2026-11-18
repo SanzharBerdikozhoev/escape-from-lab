@@ -30152,9 +30152,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1477432356}
     m_Modifications:
+    - target: {fileID: 814505361288237825, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1751034699361091337, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4299700117723945663, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5450865135813360209, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5918647308072484581, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
       propertyPath: m_Name
       value: PipeSegmentOut
+      objectReference: {fileID: 0}
+    - target: {fileID: 5918647308072484581, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560447966957948, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6228285156192269278, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354085734521930403, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386832136692985469, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7895838462793782839, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8610126888666366378, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
       propertyPath: m_LocalScale.x
@@ -54565,9 +54605,49 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 533614858}
     m_Modifications:
+    - target: {fileID: 814505361288237825, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 1751034699361091337, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 4299700117723945663, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5450865135813360209, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
     - target: {fileID: 5918647308072484581, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
       propertyPath: m_Name
       value: PipeSegmentIn
+      objectReference: {fileID: 0}
+    - target: {fileID: 5918647308072484581, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 5951560447966957948, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6228285156192269278, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 6354085734521930403, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7386832136692985469, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
+      objectReference: {fileID: 0}
+    - target: {fileID: 7895838462793782839, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
+      propertyPath: m_StaticEditorFlags
+      value: 2147483647
       objectReference: {fileID: 0}
     - target: {fileID: 8610126888666366378, guid: d0a7f016c38ead5ec8e94673f71730ac, type: 3}
       propertyPath: m_LocalScale.x
@@ -70790,7 +70870,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1459097236
 Transform:
@@ -76061,7 +76141,7 @@ GameObject:
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
+  m_StaticEditorFlags: 2147483647
   m_IsActive: 1
 --- !u!4 &1534175225
 Transform:
