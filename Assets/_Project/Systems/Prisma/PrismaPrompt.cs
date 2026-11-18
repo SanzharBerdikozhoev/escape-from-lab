@@ -8,18 +8,25 @@ using TMPro;
 [RequireComponent(typeof(Prisma))]
 public class PrismaPrompt : MonoBehaviour
 {
-    const string grab = "[LButton] Take";
-    const string drop = "[LButton] Place    [RButton] Shot";
-    const string resize = "[Mouse Wheel] Resize";
+    // mouse icons from the MouseIcons sprite asset; tint=1 draws them in the prompt's colour
+    const string lmb = "<sprite name=\"lmb\" tint=1>";
+    const string rmb = "<sprite name=\"rmb\" tint=1>";
+    const string wheel = "<sprite name=\"wheel\" tint=1>";
+    const string grab = lmb + " Take";
+    const string drop = lmb + " Place    " + rmb + " Shot";
+    const string resize = wheel + " Resize";
 
     Prisma prisma;
     string text;
 
-    public TMP_Text promptText; // HUD text for PRISMA prompts (assigned in the Inspector)
+    public TMP_Text promptText;                    // HUD text for PRISMA prompts (assigned in the Inspector)
+    [SerializeField] TMP_SpriteAsset mouseIcons;   // left button, right button, wheel
 
     void Awake()
     {
         prisma = GetComponent<Prisma>();
+        if (promptText != null && mouseIcons != null)
+            promptText.spriteAsset = mouseIcons;
     }
 
     void Update()

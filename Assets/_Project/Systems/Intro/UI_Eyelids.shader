@@ -60,6 +60,8 @@ Shader "Lab/UI/Eyelids"
                 float lidHeight = _Open * 2.0 * (1.0 - _Curve * p.x * p.x);
                 float softness = _Softness * (0.3 + _Open);
                 float covered = smoothstep(lidHeight - softness, lidHeight + softness, abs(p.y));
+                // closed eyes cover everything: the soft edge alone leaves a half-see-through line across the middle
+                covered = max(covered, 1.0 - saturate(_Open * 20.0));
 
                 return half4(_LidColor.rgb, _LidColor.a * covered);
             }
