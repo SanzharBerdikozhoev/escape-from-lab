@@ -44,6 +44,7 @@ Material:
     - _DstBlendAlpha: 0
     - _Metallic: 0.1
     - _Smoothness: 0.25
+    - _SrcBlend: 1
     - _Surface: 0
     - _ZWrite: 1
     m_Colors:
