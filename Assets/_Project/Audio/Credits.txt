@@ -5,3 +5,5 @@
 
 
 Kenney Sci-Fi Sounds + Interface Sounds — kenney.nl — CC0.
+
+Keyboard Soundpack 1 (single keypresses, Cherry KC 1000) - inconsequentialist / Unicae Games - https://opengameart.org/content/keyboard-soundpack-1-typing-and-single-keystrokes - CC0. Used as key_soft_01..08 (muffled: low-pass 2.2 kHz, trimmed).
